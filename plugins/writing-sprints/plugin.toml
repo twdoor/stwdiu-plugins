@@ -1,0 +1,83 @@
+version = 2
+id = "official.writing-sprints"
+name = "Writing Sprints"
+description = "Pomodoro focus timer, live sprint word-count tracker, and book deadline calculator saved per vault."
+author = "Stwdiu"
+plugin_version = "1.0.0"
+icon = "clock"
+entry = "main.lua"
+permissions = ["vault.read"]
+
+[[views]]
+id = "timer"
+name = "Writing Sprint"
+description = "Side-panel Pomodoro timer and live sprint word delta"
+icon = "clock"
+placement = "panel"
+handler = "render_panel"
+
+[[views]]
+id = "tracker"
+name = "Sprint Tracker"
+description = "Pomodoro timer, logged sprint history, and manuscript goal pacing"
+icon = "target"
+placement = "page"
+handler = "render_page"
+
+[[commands]]
+id = "toggle-sprint-panel"
+name = "Toggle Writing Sprint Timer"
+description = "Open or close the Pomodoro writing sprint side panel"
+icon = "clock"
+context = "document"
+handler = "toggle_panel"
+
+[[commands]]
+id = "open-sprint-tracker"
+name = "Open Sprint & Goal Tracker"
+description = "Open the full sprint history and manuscript goal pacing view"
+icon = "target"
+context = "vault"
+handler = "open_tracker"
+
+[[settings]]
+key = "focus_minutes"
+label = "Focus length (minutes)"
+description = "Default length of each writing sprint"
+kind = "number"
+default = 25
+min = 5
+max = 120
+
+[[settings]]
+key = "short_break_minutes"
+label = "Short break (minutes)"
+kind = "number"
+default = 5
+min = 1
+max = 30
+
+[[settings]]
+key = "long_break_minutes"
+label = "Long break (minutes)"
+kind = "number"
+default = 15
+min = 5
+max = 60
+
+[[settings]]
+key = "rounds"
+label = "Rounds before long break"
+kind = "number"
+default = 4
+min = 1
+max = 10
+
+[[settings]]
+key = "book_word_goal"
+label = "Manuscript word goal"
+description = "Target total words for the vault deadline progress bar"
+kind = "number"
+default = 50000
+min = 500
+max = 500000

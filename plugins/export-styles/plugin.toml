@@ -1,0 +1,37 @@
+version = 2
+id = "official.export-styles"
+name = "Export Styles Pack"
+description = "Six print and eBook layouts for PDF & EPUB export: A5 Pocket Book, B5 Monograph, Pocket Chapbook, Academic Thesis (A4), Two-Column Magazine (A4), and Large Print (A4)."
+author = "Stwdiu"
+plugin_version = "1.0.0"
+icon = "download"
+
+[[export_templates]]
+id = "a5-pocket"
+path = "exports/a5-pocket.toml"
+extra_css = "exports/a5-pocket.css"
+
+[[export_templates]]
+id = "b5-monograph"
+path = "exports/b5-monograph.toml"
+extra_css = "exports/b5-monograph.css"
+
+[[export_templates]]
+id = "chapbook"
+path = "exports/chapbook.toml"
+extra_css = "exports/chapbook.css"
+
+[[export_templates]]
+id = "academic-thesis"
+path = "exports/academic-thesis.toml"
+extra_css = "exports/academic-thesis.css"
+
+[[export_templates]]
+id = "magazine"
+path = "exports/magazine.toml"
+extra_css = "exports/magazine.css"
+
+[[export_templates]]
+id = "large-print"
+path = "exports/large-print.toml"
+extra_css = "exports/large-print.css"

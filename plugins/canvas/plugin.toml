@@ -1,0 +1,41 @@
+version = 2
+id = "official.canvas"
+name = "Infinite Canvas"
+description = "GPU-accelerated infinite whiteboard and branching mind maps saved per vault, with sticky notes, shapes, connectors, freehand pen, and vault doc import."
+author = "Stwdiu"
+plugin_version = "1.0.0"
+icon = "layers"
+entry = "main.lua"
+permissions = ["vault.read"]
+
+[[views]]
+id = "whiteboard"
+name = "Infinite Canvas"
+description = "Endless whiteboard with notes, shapes, connectors, and zoom"
+icon = "layers"
+placement = "page"
+handler = "render_whiteboard"
+
+[[views]]
+id = "mindmap"
+name = "Mind Map"
+description = "Infinite branching mind map (Tab: child, Enter: sibling, F2: rename)"
+icon = "compass"
+placement = "page"
+handler = "render_mindmap"
+
+[[commands]]
+id = "open-canvas"
+name = "Open Infinite Canvas"
+description = "Open the vault's infinite whiteboard canvas"
+icon = "layers"
+context = "vault"
+handler = "open_canvas"
+
+[[commands]]
+id = "open-mindmap"
+name = "Open Mind Map"
+description = "Open the vault's infinite branching mind map"
+icon = "compass"
+context = "vault"
+handler = "open_mindmap"

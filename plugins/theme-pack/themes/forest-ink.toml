@@ -1,0 +1,13 @@
+[appearance]
+mode = "dark"
+
+[appearance.colors]
+background = "#161d19"
+sidebar = "#111714"
+surface = "#1e2722"
+text_primary = "#e4eadf"
+text_muted = "#93a397"
+accent_primary = "#8fb996"
+accent_text = "#101b13"
+border = "#2d3b33"
+error = "#e07a7a"

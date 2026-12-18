@@ -8,9 +8,11 @@ Users can enable **Settings → Plugins → Official plugins** inside Stwdiu (Li
 
 | Folder | ID | Version | Description |
 | --- | --- | --- | --- |
-| [`plugins/story-studio`](plugins/story-studio) | `official.story-studio` | `1.0.2` | Scene templates with custom fields, Prose Inspector side panel, Story Dashboard, `timeline` & `progress` live Markdown blocks, commands, hooks, Sepia Study theme, and Chapbook export style. |
-| [`plugins/character-sheet`](plugins/character-sheet) | `official.character-sheet` | `1.0.2` | Structured character dossier template with creation fields (role, age, goal, conflict) and styled overview, arc, background, and relationship sections. |
-| [`plugins/worldbuilding-pack`](plugins/worldbuilding-pack) | `official.worldbuilding-pack` | `1.0.2` | Location and Faction templates with custom fields plus a live `callout` Markdown block and quick-insert command for lore notes. |
+| [`plugins/kanban`](plugins/kanban) | `official.kanban` | `1.0.0` | Interactive drag-and-drop Kanban boards saved per vault, with custom columns, priority tags, and 1-click vault chapter/document import. |
+| [`plugins/canvas`](plugins/canvas) | `official.canvas` | `1.0.0` | GPU-accelerated infinite whiteboard and branching mind maps saved per vault, with sticky notes, shapes, connectors, freehand pen, and vault doc import. |
+| [`plugins/export-styles`](plugins/export-styles) | `official.export-styles` | `1.0.0` | Six print & eBook layouts for PDF/EPUB export: A5 Pocket Book, B5 Monograph, Pocket Chapbook, Academic Thesis (A4), Two-Column Magazine (A4), and Large Print (A4). |
+| [`plugins/theme-pack`](plugins/theme-pack) | `official.theme-pack` | `1.0.0` | Six curated color palettes (Sepia Study, Nordic Night, Forest Ink, Rosé Pine, Warm Paper, Nordic Paper) selectable from Settings → Appearance → Theme. |
+| [`plugins/writing-sprints`](plugins/writing-sprints) | `official.writing-sprints` | `1.0.0` | Pomodoro focus timer side panel & tracker page, live sprint word counter, and vault word goal pacing. |
 
 ## Adding or Updating a Plugin
 

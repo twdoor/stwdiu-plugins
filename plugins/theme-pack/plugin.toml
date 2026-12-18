@@ -1,0 +1,37 @@
+version = 2
+id = "official.theme-pack"
+name = "Theme Pack"
+description = "Six curated color palettes for Stwdiu (Sepia Study, Nordic Night, Forest Ink, Rosé Pine, Warm Paper, and Nordic Paper) selectable from Settings → Appearance → Theme."
+author = "Stwdiu"
+plugin_version = "1.0.0"
+icon = "palette"
+
+[[themes]]
+id = "sepia-study"
+name = "Sepia Study"
+path = "themes/sepia-study.toml"
+
+[[themes]]
+id = "nordic-night"
+name = "Nordic Night"
+path = "themes/nordic-night.toml"
+
+[[themes]]
+id = "forest-ink"
+name = "Forest Ink"
+path = "themes/forest-ink.toml"
+
+[[themes]]
+id = "rose-pine"
+name = "Rosé Pine"
+path = "themes/rose-pine.toml"
+
+[[themes]]
+id = "warm-paper"
+name = "Warm Paper"
+path = "themes/warm-paper.toml"
+
+[[themes]]
+id = "nordic-paper"
+name = "Nordic Paper"
+path = "themes/nordic-paper.toml"

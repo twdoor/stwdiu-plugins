@@ -1,0 +1,32 @@
+version = 2
+id = "official.kanban"
+name = "Kanban Board"
+description = "Interactive drag-and-drop Kanban boards saved per vault, with custom columns, priority tags, and 1-click vault chapter/document import."
+author = "Stwdiu"
+plugin_version = "1.0.0"
+icon = "columns"
+entry = "main.lua"
+permissions = ["vault.read"]
+
+[[views]]
+id = "board"
+name = "Kanban Board"
+description = "Drag-and-drop columns and cards synced to this vault"
+icon = "columns"
+placement = "page"
+handler = "render_board"
+
+[[commands]]
+id = "open-board"
+name = "Open Kanban Board"
+description = "Open the vault's interactive Kanban board"
+icon = "columns"
+context = "vault"
+handler = "open_board"
+
+[[settings]]
+key = "default_columns"
+label = "Default columns for new boards"
+description = "Comma-separated column titles used when creating a new board"
+kind = "string"
+default = "Backlog, Drafting, Revising, Done"

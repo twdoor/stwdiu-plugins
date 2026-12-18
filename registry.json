@@ -3,63 +3,81 @@
   "repository": "https://github.com/twdoor/stwdiu-plugins",
   "plugins": [
     {
-      "id": "official.character-sheet",
-      "folder": "character-sheet",
-      "name": "Character Sheet",
-      "description": "Structured character dossier template with custom creation fields (role, age, goal, conflict) and styled overview, arc, background, and relationship sections.",
+      "id": "official.canvas",
+      "folder": "canvas",
+      "name": "Infinite Canvas",
+      "description": "GPU-accelerated infinite whiteboard and branching mind maps saved per vault, with sticky notes, shapes, connectors, freehand pen, and vault doc import.",
       "author": "Stwdiu",
-      "plugin_version": "1.0.2",
+      "plugin_version": "1.0.0",
       "manifest_version": 2,
       "min_app_version": "0.8.0",
-      "icon": "user",
-      "permissions": [],
+      "icon": "layers",
+      "permissions": [
+        "vault.read"
+      ],
       "capabilities": [
-        "1 template"
+        "2 commands",
+        "2 views",
+        "Lua"
       ],
       "files": [
         {
+          "path": "main.lua",
+          "sha256": "0fe20ed0e0d1bc1f484d0404e1ff75c1d6225da18b9ca5829a376f3ec7d48454",
+          "size": 16422
+        },
+        {
           "path": "plugin.toml",
-          "sha256": "3f067e8622c05ca7cd0d2a494ae4b131ecee979a7a4c079f13283a949876d55f",
-          "size": 1048
-        },
-        {
-          "path": "templates/character-sheet.md",
-          "sha256": "af5f251b96d6aaf733de94d2fe235f06946e444d1f144aeead3a060da0bd894d",
-          "size": 167
-        },
-        {
-          "path": "templates/character-sheet.style.toml",
-          "sha256": "1b0b5adac81549b728d2d65871521e468606907c3547cae4c1e094a83f2def0a",
-          "size": 362
+          "sha256": "015ca7034a95e3c60de31dff4267baeb14a6281fd18e1f5b622bc8d6736f488b",
+          "size": 1081
         }
       ]
     },
     {
-      "id": "official.story-studio",
-      "folder": "story-studio",
-      "name": "Story Studio",
-      "description": "Complete writing addon: scene templates with custom fields, prose inspector side panel, story dashboard, custom timeline & progress blocks, commands, hooks, theme, and chapbook export style.",
+      "id": "official.export-styles",
+      "folder": "export-styles",
+      "name": "Export Styles Pack",
+      "description": "Six print and eBook layouts for PDF & EPUB export: A5 Pocket Book, B5 Monograph, Pocket Chapbook, Academic Thesis (A4), Two-Column Magazine (A4), and Large Print (A4).",
       "author": "Stwdiu",
-      "plugin_version": "1.0.2",
+      "plugin_version": "1.0.0",
       "manifest_version": 2,
       "min_app_version": "0.8.0",
-      "icon": "sparkles",
-      "permissions": [
-        "vault.read",
-        "vault.write",
-        "editor.write"
-      ],
+      "icon": "download",
+      "permissions": [],
       "capabilities": [
-        "1 template",
-        "4 commands",
-        "2 views",
-        "2 blocks",
-        "1 theme",
-        "1 export style",
-        "hooks",
-        "Lua"
+        "6 export styles"
       ],
       "files": [
+        {
+          "path": "exports/a5-pocket.css",
+          "sha256": "34d64fd56b9188c1536d1925dc6bb3c144cba65b743420ff75de2bab68de27e0",
+          "size": 84
+        },
+        {
+          "path": "exports/a5-pocket.toml",
+          "sha256": "4029dc5d01f9ade98b7674d312f2dcc6a5421be00fc530aeceaef374c6dacc9e",
+          "size": 473
+        },
+        {
+          "path": "exports/academic-thesis.css",
+          "sha256": "cce043dfffa5498509bffe88710281d5d9eba9caba5d3085e59b12ceec250d95",
+          "size": 69
+        },
+        {
+          "path": "exports/academic-thesis.toml",
+          "sha256": "d704df8512c82a05e9f68b10d6065b257e4e6211430e6db753e6a3d32de34b36",
+          "size": 513
+        },
+        {
+          "path": "exports/b5-monograph.css",
+          "sha256": "5a138785a7b7e7e9dc3209a34cf9cade46ad5d5b278f5b471f3d8e3e9cbf748a",
+          "size": 76
+        },
+        {
+          "path": "exports/b5-monograph.toml",
+          "sha256": "caaa709288e41c4fe0bda23bd9e01404f04e321d195da0fb93d5cfe4c9560fea",
+          "size": 497
+        },
         {
           "path": "exports/chapbook.css",
           "sha256": "993d4af9411dfa1f66d6c77d473b8226fecb3f96947fb37a1cfc7486c9e01e03",
@@ -67,85 +85,147 @@
         },
         {
           "path": "exports/chapbook.toml",
-          "sha256": "4ad20a23b2c8c3595cfe345d8fb11f32443ebd56733b3602ffffdd414cbcecb8",
-          "size": 374
+          "sha256": "bfb67d6a0ea3ff8f661a9fe1483925b3559dd987f37a0d39842e38f30f342d69",
+          "size": 472
         },
         {
-          "path": "main.lua",
-          "sha256": "dbd68433dd967997e89e70f7155af11641a55d1da59517bab802da3a2470dbab",
-          "size": 13335
+          "path": "exports/large-print.css",
+          "sha256": "c348cfa5e846fd5d4bd92cd0a128f961011a53ab7112d46f1fd48bffbee933e2",
+          "size": 32
+        },
+        {
+          "path": "exports/large-print.toml",
+          "sha256": "7d3b39cbfca408b34e39c0b8f1e35a51833bda622d93a5f69bde455fd6749639",
+          "size": 463
+        },
+        {
+          "path": "exports/magazine.css",
+          "sha256": "20290eaa4ee4b2cd8bcc8bfe3cc681a67ff2e7ccf962548098303cf28fcc843f",
+          "size": 39
+        },
+        {
+          "path": "exports/magazine.toml",
+          "sha256": "6050fd753354b3d3d7370d3ea62771f8412a27a8cb2bbecd50e91a4f7d3cab65",
+          "size": 528
         },
         {
           "path": "plugin.toml",
-          "sha256": "78821ed91ca5ae267224ad11792cfb2eaf5d6a0a59cb72d299887f7d35422dcb",
-          "size": 3923
-        },
-        {
-          "path": "templates/scene-card.md",
-          "sha256": "6add8d957c74e6223f2492c7c75fb98d132f8f867e5f71b06c50fa86a29670aa",
-          "size": 231
-        },
-        {
-          "path": "templates/scene-card.style.toml",
-          "sha256": "20b82ccb8e22f28909ffbebf97d68402be1df9e4dda12b9deea402f34643e5cc",
-          "size": 336
-        },
-        {
-          "path": "themes/sepia-study.toml",
-          "sha256": "d1f04cdefa7269377658eca45370c2f37497646fdb9a807fb7c7a44d906c1769",
-          "size": 247
+          "sha256": "ddf45a674b2bfc0b34718d322adc7c9a977cc8a06efe0912c79e0e1deb4889b4",
+          "size": 984
         }
       ]
     },
     {
-      "id": "official.worldbuilding-pack",
-      "folder": "worldbuilding-pack",
-      "name": "Worldbuilding Pack",
-      "description": "Location and Faction templates with custom fields, a live callout fenced Markdown block, and a quick-insert command for lore notes.",
+      "id": "official.kanban",
+      "folder": "kanban",
+      "name": "Kanban Board",
+      "description": "Interactive drag-and-drop Kanban boards saved per vault, with custom columns, priority tags, and 1-click vault chapter/document import.",
       "author": "Stwdiu",
-      "plugin_version": "1.0.2",
+      "plugin_version": "1.0.0",
       "manifest_version": 2,
       "min_app_version": "0.8.0",
-      "icon": "compass",
+      "icon": "columns",
       "permissions": [
-        "editor.write"
+        "vault.read"
       ],
       "capabilities": [
-        "2 templates",
         "1 command",
-        "1 block",
+        "1 view",
         "Lua"
       ],
       "files": [
         {
           "path": "main.lua",
-          "sha256": "8cbadda491cdfda75fa718cb312f694dc4de8e465693e8b571830644745a749f",
-          "size": 2202
+          "sha256": "5cbebb7a2b0c657fd58bd61475b245608d3c1ff04f5acad35cd48a7b04e4b368",
+          "size": 15674
         },
         {
           "path": "plugin.toml",
-          "sha256": "a3a7fb140c74cb1eff019bc89654080fce4af9554c3cee88532bb83ad1ea4073",
-          "size": 1861
+          "sha256": "5ab8b4f0c1fd3c400e99148cea36342d72981788cbc8a92b5bba4e8fdf5bfde5",
+          "size": 886
+        }
+      ]
+    },
+    {
+      "id": "official.theme-pack",
+      "folder": "theme-pack",
+      "name": "Theme Pack",
+      "description": "Six curated color palettes for Stwdiu (Sepia Study, Nordic Night, Forest Ink, Rosé Pine, Warm Paper, and Nordic Paper) selectable from Settings → Appearance → Theme.",
+      "author": "Stwdiu",
+      "plugin_version": "1.0.0",
+      "manifest_version": 2,
+      "min_app_version": "0.8.0",
+      "icon": "palette",
+      "permissions": [],
+      "capabilities": [
+        "6 themes"
+      ],
+      "files": [
+        {
+          "path": "plugin.toml",
+          "sha256": "f4699b5a53230048f51b4797ed4f84d25aedd9daf3c0fb4dfb7213b386ac9195",
+          "size": 811
         },
         {
-          "path": "templates/faction.md",
-          "sha256": "29c0db1981ee9b8f1a4f3fcb70f4d282670b0776b746c697d23dbdcb253e04f0",
-          "size": 176
+          "path": "themes/forest-ink.toml",
+          "sha256": "39e181cbd2feab74b4e578a86faeb0d46712f10c0a44ff11bfcfeb530e5d3c94",
+          "size": 247
         },
         {
-          "path": "templates/faction.style.toml",
-          "sha256": "be78bb1dbda66bb7beb288c6d4f5c005451fd0dcb89b2bed7dae866e9e1c30b8",
-          "size": 355
+          "path": "themes/nordic-night.toml",
+          "sha256": "568d771a54143455ec2f976a6b9b3b7c01908d709c2a9f67092ac80a90174450",
+          "size": 247
         },
         {
-          "path": "templates/location.md",
-          "sha256": "34630ac45493085878c51fdf1edcf85b8578424a937edaff9bf892c5c6103581",
-          "size": 202
+          "path": "themes/nordic-paper.toml",
+          "sha256": "8ef865dba1bd536ecf37830f40007b4b1a557230c8e6d43837163f6075336d8f",
+          "size": 248
         },
         {
-          "path": "templates/location.style.toml",
-          "sha256": "eb46ce6b35fc707365b09f21708a9f98dc9edbda1b3ae0c98a65837f535c20ba",
-          "size": 373
+          "path": "themes/rose-pine.toml",
+          "sha256": "631227521639c8353b0233355f46c06698e377f5d9a80e68f16348da223b8d6e",
+          "size": 247
+        },
+        {
+          "path": "themes/sepia-study.toml",
+          "sha256": "b92b814bfcc77ae0b848edaf7a2a570b85e0eb2793a3ae1baeed00415b93b36c",
+          "size": 247
+        },
+        {
+          "path": "themes/warm-paper.toml",
+          "sha256": "206abbaf292b9a66477308a961f789dd65a3a67b4ccbb2ccdbb7b2e30676fb8e",
+          "size": 248
+        }
+      ]
+    },
+    {
+      "id": "official.writing-sprints",
+      "folder": "writing-sprints",
+      "name": "Writing Sprints",
+      "description": "Pomodoro focus timer, live sprint word-count tracker, and book deadline calculator saved per vault.",
+      "author": "Stwdiu",
+      "plugin_version": "1.0.0",
+      "manifest_version": 2,
+      "min_app_version": "0.8.0",
+      "icon": "clock",
+      "permissions": [
+        "vault.read"
+      ],
+      "capabilities": [
+        "2 commands",
+        "2 views",
+        "Lua"
+      ],
+      "files": [
+        {
+          "path": "main.lua",
+          "sha256": "e43575dcabbbaa39d086749a115ab54222d90844750fed470afa704980477c5e",
+          "size": 7092
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "2e40877a6073a807323eac7c8ce3902992d58e07f8e638ee4c79a65dc2198486",
+          "size": 1790
         }
       ]
     }

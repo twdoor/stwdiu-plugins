@@ -1,6 +1,10 @@
-name = "Chapbook"
-description = "Compact 5.5 × 8.5 in digest chapbook with centered titles and endnotes"
+name = "Pocket Chapbook"
+description = "Compact 5.5 × 8.5 in digest chapbook with centered small-caps headings and endnotes"
 page_size = "digest"
+margin_top = 48.0
+margin_bottom = 52.0
+margin_left = 46.0
+margin_right = 46.0
 columns = 1
 font_size = 10.5
 line_height = 1.48
