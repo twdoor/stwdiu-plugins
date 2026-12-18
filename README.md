@@ -8,11 +8,17 @@ Users can enable **Settings → Plugins → Official plugins** inside Stwdiu (Li
 
 | Folder | ID | Version | Description |
 | --- | --- | --- | --- |
-| [`plugins/kanban`](plugins/kanban) | `official.kanban` | `1.0.0` | Interactive drag-and-drop Kanban boards saved per vault, with custom columns, priority tags, and 1-click vault chapter/document import. |
-| [`plugins/canvas`](plugins/canvas) | `official.canvas` | `1.0.0` | GPU-accelerated infinite whiteboard and branching mind maps saved per vault, with sticky notes, shapes, connectors, freehand pen, and vault doc import. |
+| [`plugins/kanban`](plugins/kanban) | `official.kanban` | `1.1.0` | Plan drafts in columns, search cards in List, or switch to Drag & drop to rearrange them. Import individual vault documents or all matching drafts. |
+| [`plugins/canvas`](plugins/canvas) | `official.canvas` | `1.1.0` | Whiteboards and mind maps with notes, shapes, connectors, freehand drawing and vault imports that preserve existing work. |
 | [`plugins/export-styles`](plugins/export-styles) | `official.export-styles` | `1.0.0` | Six print & eBook layouts for PDF/EPUB export: A5 Pocket Book, B5 Monograph, Pocket Chapbook, Academic Thesis (A4), Two-Column Magazine (A4), and Large Print (A4). |
 | [`plugins/theme-pack`](plugins/theme-pack) | `official.theme-pack` | `1.0.0` | Six curated color palettes (Sepia Study, Nordic Night, Forest Ink, Rosé Pine, Warm Paper, Nordic Paper) selectable from Settings → Appearance → Theme. |
-| [`plugins/writing-sprints`](plugins/writing-sprints) | `official.writing-sprints` | `1.0.0` | Pomodoro focus timer side panel & tracker page, live sprint word counter, and vault word goal pacing. |
+| [`plugins/writing-sprints`](plugins/writing-sprints) | `official.writing-sprints` | `1.1.0` | Pomodoro timer, live word counter, session history and progress toward a vault word goal. |
+
+## Using the interactive plugins
+
+- **Kanban** — Add a card under its destination column. Use **Add another** to keep the column and tag for the next card. **Edit** lets you change either one without dragging. Removing a column moves its cards to the first remaining column.
+- **Infinite Canvas** — Use **Canvases** or **Maps** to switch, create or rename workspaces. **Import** adds up to 24 matching documents at a time. Use the whiteboard’s fit control or the mind map’s **Overview** to find off-screen items.
+- **Writing Sprints** — **Start** controls the countdown. **Track words** starts an independent count across the vault’s texts. Choose **Finish & log** to save the net change, including any words removed. Pausing the timer leaves the counter running.
 
 ## Adding or Updating a Plugin
 
@@ -24,9 +30,10 @@ Users can enable **Settings → Plugins → Official plugins** inside Stwdiu (Li
    ```bash
    python3 scripts/build-registry.py
    ```
-3. Verify everything matches before committing:
+3. Check the registry and run the interactive plugin tests with Lua 5.4 or LuaJIT before committing.
    ```bash
    python3 scripts/build-registry.py --check
+   lua scripts/test-plugins.lua
    ```
 
 ## How Stwdiu Installs From This Repository

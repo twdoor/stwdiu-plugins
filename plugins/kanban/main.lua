@@ -1,499 +1,512 @@
--- Official Stwdiu Kanban Board plugin (powered by ely-project KanbanBoard)
+-- Only the board and view preference belong in the vault. Keep unfinished
+-- edits local so typing doesn't rewrite the board or change a card on cancel.
+local ui = stwdiu.ui
+local view = { query = "", page = 1 }
+local form
+local PAGE_SIZE = 20
+
+-- Stwdiu caches focused inputs by ID and won't replace their text. Reuse
+-- two sets of fields instead of retaining a new native input for every card.
+local slots = {}
+local function field_suffix(kind)
+    local suffix = slots[kind] or ""
+    slots[kind] = suffix == "" and "-alt" or ""
+    return suffix
+end
 
 local function trim(s)
-    if type(s) ~= "string" then
-        return ""
-    end
     return (s:gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
-local function slugify(text)
-    local slug = trim(text):lower():gsub("[^a-z0-9]+", "-"):gsub("^-+", ""):gsub("-+$", "")
-    if slug == "" then
-        slug = "item"
-    end
-    return slug
+local function row(children)
+    return ui.row(children, { wrap = true, gap = 8 })
 end
 
-local function parse_default_columns()
-    local raw = stwdiu.settings.get("default_columns") or "Backlog, Drafting, Revising, Done"
-    local cols = {}
-    local idx = 0
-    for part in tostring(raw):gmatch("[^,]+") do
-        local title = trim(part)
-        if title ~= "" then
-            idx = idx + 1
-            cols[#cols + 1] = {
-                id = slugify(title) .. "-" .. tostring(idx),
-                title = title,
-                cards = {},
-            }
-        end
-    end
-    if #cols == 0 then
-        cols = {
-            { id = "backlog", title = "Backlog", cards = {} },
-            { id = "drafting", title = "Drafting", cards = {} },
-            { id = "revising", title = "Revising", cards = {} },
-            { id = "done", title = "Done", cards = {} },
-        }
-    end
-    return cols
+local function button(label, action, icon, payload)
+    return ui.button(label, action, { icon = icon, payload = payload, subtle = true })
 end
 
-local function default_store()
-    local cols = parse_default_columns()
-    cols[1].cards = {
-        {
-            id = "card-welcome",
-            title = "Drag cards between columns",
-            detail = "Use the toolbar above to add cards or import chapters from your vault.",
-            badge = "Tip",
-            tone = "accent",
-        },
-    }
-    return {
-        next_id = 2,
-        active = "board-1",
-        boards = {
-            {
-                id = "board-1",
-                name = "Story Pipeline",
-                columns = cols,
-            },
-        },
-    }
-end
-
-local function load_store()
-    local data = stwdiu.state.get("store")
-    if type(data) ~= "table" or type(data.boards) ~= "table" or #data.boards == 0 then
-        return default_store()
+local function find(items, id)
+    for i, item in ipairs(items) do
+        if item.id == id then return item, i end
     end
-    return data
 end
 
-local function save_store(store)
-    stwdiu.state.set("store", store)
-end
-
-local function active_board(store)
-    for _, b in ipairs(store.boards) do
-        if b.id == store.active then
-            return b
-        end
+local function find_card(board, id)
+    for _, col in ipairs(board.columns) do
+        local card, index = find(col.cards, id)
+        if card then return card, col, index end
     end
-    store.active = store.boards[1].id
-    return store.boards[1]
 end
 
 local function next_id(store, prefix)
     store.next_id = (tonumber(store.next_id) or 1) + 1
-    return prefix .. "-" .. tostring(store.next_id)
+    return prefix .. "-" .. store.next_id
 end
 
-local function find_card(board, card_id)
-    for ci, col in ipairs(board.columns) do
-        for ki, card in ipairs(col.cards) do
-            if card.id == card_id then
-                return ci, ki, col, card
+local function new_board(id, name)
+    local columns = {}
+    local names = stwdiu.settings.get("default_columns") or "Backlog, Drafting, Revising, Done"
+    for part in names:gmatch("[^,]+") do
+        local title = trim(part)
+        if title ~= "" then
+            columns[#columns + 1] = { id = "col-" .. (#columns + 1), title = title, cards = {} }
+        end
+    end
+    if #columns == 0 then columns[1] = { id = "col-1", title = "Backlog", cards = {} } end
+    return { id = id, name = name, columns = columns }
+end
+
+local function load_board()
+    local store = stwdiu.state.get("store")
+    if not store or not store.boards or #store.boards == 0 then
+        store = { active = "board-1", next_id = 1, boards = { new_board("board-1", "Story Pipeline") } }
+    end
+    local board = find(store.boards, store.active) or store.boards[1]
+    store.active = board.id
+    return store, board
+end
+
+local function save(store)
+    stwdiu.state.set("store", store)
+end
+
+local function move(card, src, index, dest, position)
+    table.remove(src.cards, index)
+    local last = #dest.cards + 1
+    table.insert(dest.cards, math.min(last, math.max(1, position or last)), card)
+end
+
+local function card_count(board)
+    local count = 0
+    for _, col in ipairs(board.columns) do count = count + #col.cards end
+    return count
+end
+
+local function new_card(column, tag)
+    return { mode = "card", title = "", note = "", column = column, tag = tag or "none",
+        suffix = field_suffix("card") }
+end
+
+local function tabs(items, active, action)
+    local options = {}
+    for i, item in ipairs(items) do
+        options[i] = { id = item.id, label = item.title or item.name }
+    end
+    return ui.tabs(active, options, action)
+end
+
+local function choices(label, items, selected, action)
+    return ui.column({ ui.heading(3, label), tabs(items, selected, action) }, { gap = 4 })
+end
+
+local tags = {
+    { id = "none", title = "No tag", tone = "neutral" },
+    { id = "Draft", title = "Draft", tone = "accent" },
+    { id = "Revise", title = "Revise", tone = "warning" },
+    { id = "Urgent", title = "Urgent", tone = "danger" },
+    { id = "Done", title = "Done", tone = "success" },
+}
+
+local function confirm_delete(title, detail)
+    return ui.card({ title = title, icon = "warning", tone = "danger" }, {
+        ui.text(detail),
+        row({
+            ui.button("Delete", "confirm_delete", { icon = "trash", tone = "danger" }),
+            button("Cancel", "keep"),
+        }),
+    })
+end
+
+local function card_editor(board)
+    local card = form.id and find_card(board, form.id)
+    if form.confirm then
+        return confirm_delete("Delete card?", "“" .. card.title .. "” will be removed. Linked files stay in the vault.")
+    end
+    local actions = {
+        ui.button(card and "Save changes" or "Add card", "save_card", { icon = card and "check" or "plus" }),
+    }
+    if not card then actions[#actions + 1] = button("Add another", "save_card", "plus", "again") end
+    actions[#actions + 1] = button("Cancel", "close")
+    if card then
+        actions[#actions + 1] = button("Delete card", "ask_delete", "trash", "card")
+    end
+    local options = tags
+    if card and card.badge and not find(tags, card.badge) then
+        options = { table.unpack(tags) }
+        options[#options + 1] = { id = card.badge, title = card.badge }
+    end
+    local fields = {
+        ui.input("card-title" .. form.suffix, form.title, "title", { label = "Title", placeholder = "What needs doing?" }),
+        ui.input("card-note" .. form.suffix, form.note, "note", { label = "Notes", placeholder = "Optional details" }),
+        choices("Column", board.columns, form.column, "column"),
+        choices("Tag", options, form.tag, "tag"),
+    }
+    if card and card.path then
+        fields[#fields + 1] = ui.link("Open " .. card.path, card.path)
+    end
+    fields[#fields + 1] = row(actions)
+    return ui.card({
+        title = card and "Edit card" or "New card", icon = "pen", subtitle = board.name, tone = "accent",
+    }, fields)
+end
+
+local function manager(store, board)
+    local col = find(board.columns, form.column)
+    if form.confirm == "column" then
+        local dest = board.columns[1] == col and board.columns[2] or board.columns[1]
+        return confirm_delete("Delete “" .. col.title .. "”?",
+            #col.cards == 0 and "This column is empty." or
+            "All cards in this column will move to “" .. dest.title .. "”.")
+    elseif form.confirm == "board" then
+        return confirm_delete("Delete “" .. board.name .. "”?",
+            "This removes all " .. card_count(board) .. " cards and their columns. Vault files will stay in place.")
+    end
+    local boards = {
+        button("New board", "name_form", "plus", "board"),
+        button("Rename", "name_form", "edit", "rename_board"),
+    }
+    if #store.boards > 1 then
+        boards[#boards + 1] = button("Delete board", "ask_delete", "trash", "board")
+    end
+    local columns = {
+        button("Add column", "name_form", "plus", "column"),
+        button("Rename", "name_form", "edit", "rename_column"),
+    }
+    if #board.columns > 1 then
+        columns[#columns + 1] = button("Delete column", "ask_delete", "trash", "column")
+    end
+    local function controls(kind, actions)
+        if form.rename ~= kind and form.rename ~= "rename_" .. kind then return row(actions) end
+        local label = (form.rename == kind and "New " or "Rename ") .. kind
+        return ui.column({
+            ui.input("name" .. form.suffix, form.name, "name", { label = label, placeholder = "Enter a name" }),
+            row({ ui.button("Save", "save_name", { icon = "check" }), button("Cancel", "cancel_name") }),
+        })
+    end
+    return ui.column({
+        row({ ui.button("Back to cards", "close", { icon = "columns" }) }),
+        ui.card({ title = "Boards", icon = "layers", tone = "accent", subtitle = "Choose a board to open it." }, {
+            tabs(store.boards, board.id, "switch_board"), controls("board", boards),
+        }),
+        ui.card({ title = "Columns", icon = "columns", tone = "accent", subtitle = board.name }, {
+            tabs(board.columns, col.id, "column"), controls("column", columns),
+        }),
+    }, { gap = 16 })
+end
+
+local function matches(query, item)
+    if query == "" then return true end
+    return (item.title .. " " .. (item.detail or "") .. " " .. (item.badge or "") .. " " ..
+        (item.path or "")):lower():find(query, 1, true) ~= nil
+end
+
+local function available(board)
+    local linked, docs = {}, {}
+    for _, col in ipairs(board.columns) do
+        for _, card in ipairs(col.cards) do
+            if card.path then linked[card.path] = true end
+        end
+    end
+    local query = trim(form.query):lower()
+    for _, doc in ipairs(stwdiu.vault.list()) do
+        if (doc.kind == "text" or doc.kind == "manuscript") and not linked[doc.path] and matches(query, doc) then
+            docs[#docs + 1] = doc
+        end
+    end
+    return docs
+end
+
+local function page_range(children, total, state)
+    local pages = math.max(1, math.ceil(total / PAGE_SIZE))
+    local page = math.min(state.page, pages)
+    if pages > 1 then
+        local actions = { ui.muted("Page " .. page .. " of " .. pages) }
+        if page > 1 then actions[#actions + 1] = button("Previous", "page", nil, tostring(page - 1)) end
+        if page < pages then actions[#actions + 1] = button("Next", "page", nil, tostring(page + 1)) end
+        children[#children + 1] = row(actions)
+    end
+    return (page - 1) * PAGE_SIZE + 1, math.min(page * PAGE_SIZE, total)
+end
+
+local function import_page(board)
+    local docs = available(board)
+    local actions = {}
+    if #docs > 0 then
+        actions[1] = ui.button("Import all (" .. #docs .. ")", "import", { icon = "file-plus" })
+    end
+    actions[#actions + 1] = button("Back to cards", "close")
+    local children = {
+        ui.card({
+            title = "Import from vault", icon = "file-plus", tone = "accent",
+            subtitle = "Each text or manuscript becomes a linked card. Files already on this board are hidden.",
+        }, {
+            choices("Add to", board.columns, form.column, "column"),
+            ui.input("import-search" .. form.suffix, form.query, "search", { placeholder = "Filter by title or path" }),
+            row(actions),
+        }),
+    }
+    if #docs == 0 then children[#children + 1] = ui.muted("No new documents match.") end
+    local first, last = page_range(children, #docs, form)
+    for i = first, last do
+        local doc = docs[i]
+        children[#children + 1] = row({
+            button("Add", "import", "plus", doc.path), ui.text(doc.title, { bold = true }), ui.muted(doc.path),
+        })
+    end
+    return ui.column(children)
+end
+
+local function card_list(board, header)
+    local children = {
+        header,
+        ui.input("card-search", view.query, "search", { placeholder = "Search titles, notes, tags or paths" }),
+    }
+    local results = {}
+    local query = trim(view.query):lower()
+    local selected = find(board.columns, view.column)
+    if selected then
+        children[#children + 1] = row({
+            ui.badge(selected.title, "accent"), button("Show all columns", "layout", "columns", "list"),
+        })
+    end
+    for _, col in ipairs(selected and { selected } or board.columns) do
+        for _, card in ipairs(col.cards) do
+            if matches(query, card) then
+                results[#results + 1] = { card = card, column = col }
             end
         end
     end
-    return nil
-end
-
-local TAG_CYCLE = {
-    { badge = nil, tone = "neutral" },
-    { badge = "Draft", tone = "accent" },
-    { badge = "Revise", tone = "warning" },
-    { badge = "Urgent", tone = "danger" },
-    { badge = "Done", tone = "success" },
-}
-
-local function next_tag(current_badge)
-    for i, entry in ipairs(TAG_CYCLE) do
-        if entry.badge == current_badge then
-            return TAG_CYCLE[(i % #TAG_CYCLE) + 1]
-        end
+    if #results == 0 then
+        children[#children + 1] = ui.muted(query == "" and "Add a card or import a draft to get started." or "No matching cards.")
     end
-    return TAG_CYCLE[2]
+    local first, last = page_range(children, #results, view)
+    local group, rows
+    for i = first, last do
+        local card, col = results[i].card, results[i].column
+        if col ~= group then
+            group = col
+            rows = { row({ button("New card", "new_card", "plus", col.id) }) }
+            children[#children + 1] = ui.card({ title = col.title, icon = "columns" }, rows)
+        end
+        local line = { ui.text(card.title, { bold = true }) }
+        if card.badge then line[#line + 1] = ui.badge(card.badge, card.tone) end
+        if card.detail then line[#line + 1] = ui.muted(card.detail) end
+        line[#line + 1] = button("Edit", "select_card", "edit", card.id)
+        if card.path then line[#line + 1] = button("Open", "open_linked", "file", card.path) end
+        rows[#rows + 1] = ui.divider()
+        rows[#rows + 1] = row(line)
+    end
+    return ui.column(children)
 end
 
 function open_board()
     stwdiu.app.open_view("board")
 end
 
+-- Native drag lanes have fixed widths and only scroll horizontally. The
+-- normal view wraps whole columns and scrolls vertically, including in splits.
+local function columns_view(board, header)
+    local columns = {}
+    local limit = math.max(1, math.min(12, math.floor(150 / #board.columns)))
+    for i, col in ipairs(board.columns) do
+        local rows = { row({ button("Add card", "new_card", "plus", col.id) }) }
+        for n = 1, math.min(limit, #col.cards) do
+            local card = col.cards[n]
+            local actions = { button("Edit", "select_card", "edit", card.id) }
+            if card.path then actions[#actions + 1] = button("Open", "open_linked", "file", card.path) end
+            local content = { ui.text(card.title, { bold = true }) }
+            if card.detail then content[#content + 1] = ui.muted(card.detail) end
+            if card.badge then table.insert(actions, 1, ui.badge(card.badge, card.tone)) end
+            content[#content + 1] = ui.row(actions, { wrap = true, gap = 4 })
+            rows[#rows + 1] = ui.divider()
+            rows[#rows + 1] = ui.column(content, { gap = 5 })
+        end
+        if #col.cards > limit then
+            rows[#rows + 1] = ui.button("View all " .. #col.cards, "show_column", { icon = "list", payload = col.id })
+        end
+        columns[i] = ui.card({ title = col.title, badge = tostring(#col.cards), icon = "columns" }, rows)
+    end
+    local children = { header }
+    if card_count(board) == 0 then
+        children[#children + 1] = ui.muted("Choose a column for your first card or import drafts from this vault.")
+    end
+    children[#children + 1] = ui.grid(4, columns)
+    return ui.column(children, { gap = 16 })
+end
+
 function render_board()
-    local ui = stwdiu.ui
-    local store = load_store()
-    local board = active_board(store)
-
-    local target_col = stwdiu.state.get("target_col")
-    local target_valid = false
-    for _, col in ipairs(board.columns) do
-        if col.id == target_col then
-            target_valid = true
-            break
-        end
-    end
-    if not target_valid and board.columns[1] then
-        target_col = board.columns[1].id
+    local store, board = load_board()
+    if form then
+        if form.mode == "manage" then return manager(store, board) end
+        if form.mode == "import" then return import_page(board) end
+        return card_editor(board)
     end
 
-    local selected_card_id = stwdiu.state.get("selected_card")
-    local draft_title = stwdiu.state.get("draft_card_title") or ""
-    local draft_col = stwdiu.state.get("draft_col_title") or ""
-    local draft_board = stwdiu.state.get("draft_board_name") or ""
-    local show_manage = stwdiu.state.get("show_manage") == true
-
-    local children = {}
-
-    -- Top board switcher + quick actions
-    local tab_items = {}
-    for _, b in ipairs(store.boards) do
-        tab_items[#tab_items + 1] = { id = b.id, label = b.name }
-    end
-
-    local header_row = {
-        ui.tabs(board.id, tab_items, "switch_board"),
-        ui.button("Import vault", "import_vault", { icon = "file-plus", subtle = true }),
-        ui.button(
-            show_manage and "Done managing" or "Boards & columns",
-            "toggle_manage",
-            { icon = "settings", subtle = true }
-        ),
-    }
-    children[#children + 1] = ui.row(header_row, { wrap = true, gap = 8 })
-
-    -- Quick add card bar
-    local col_tabs = {}
-    for _, col in ipairs(board.columns) do
-        col_tabs[#col_tabs + 1] = { id = col.id, label = col.title }
-    end
-    children[#children + 1] = ui.row({
-        ui.input("draft-card", draft_title, "draft_card_changed", {
-            placeholder = "New card title...",
-        }),
-        ui.button("Add card", "add_card", { icon = "plus", tone = "accent" }),
-        ui.tabs(target_col or "", col_tabs, "select_target_col"),
-    }, { wrap = true, gap = 8 })
-
-    -- Optional board & column manager bar
-    if show_manage then
-        local manage_rows = {
-            ui.row({
-                ui.input("draft-col", draft_col, "draft_col_changed", {
-                    placeholder = "New column name...",
-                }),
-                ui.button("Add column", "add_column", { icon = "plus", subtle = true }),
-                ui.input("draft-board", draft_board, "draft_board_changed", {
-                    placeholder = "New board name...",
-                }),
-                ui.button("New board", "add_board", { icon = "plus", subtle = true }),
-            }, { wrap = true, gap = 8 }),
-        }
-        if #board.columns > 1 then
-            local remove_btns = {}
-            for _, col in ipairs(board.columns) do
-                remove_btns[#remove_btns + 1] = ui.button(
-                    "Remove " .. col.title,
-                    "delete_column",
-                    { payload = col.id, icon = "trash", tone = "danger", subtle = true }
-                )
-            end
-            manage_rows[#manage_rows + 1] = ui.row(remove_btns, { wrap = true, gap = 6 })
-        end
-        if #store.boards > 1 then
-            manage_rows[#manage_rows + 1] = ui.row({
-                ui.button("Delete board \"" .. board.name .. "\"", "delete_board", {
-                    icon = "trash",
-                    tone = "danger",
-                    subtle = true,
-                }),
-            })
-        end
-        children[#children + 1] = ui.card({ title = "Manage boards & columns" }, manage_rows)
-    end
-
-    -- Selected card action bar
-    if type(selected_card_id) == "string" and selected_card_id ~= "" then
-        local _, _, col, card = find_card(board, selected_card_id)
-        if card then
-            local card_actions = {
-                ui.text(card.title, { bold = true }),
-                ui.muted("in " .. col.title),
-            }
-            if card.path and card.path ~= "" then
-                card_actions[#card_actions + 1] = ui.button("Open document", "open_linked", {
-                    payload = card.path,
-                    icon = "file",
-                    tone = "accent",
-                })
-            end
-            card_actions[#card_actions + 1] = ui.button(
-                card.badge and ("Tag: " .. card.badge) or "Cycle tag",
-                "cycle_tag",
-                { payload = card.id, icon = "tag", subtle = true }
-            )
-            card_actions[#card_actions + 1] = ui.button("Delete card", "delete_card", {
-                payload = card.id,
-                icon = "trash",
-                tone = "danger",
-                subtle = true,
-            })
-            card_actions[#card_actions + 1] = ui.button("Close", "clear_selection", {
-                subtle = true,
-            })
-            children[#children + 1] = ui.row(card_actions, { wrap = true, gap = 8 })
-        end
-    end
-
-    -- Native GPUI drag-and-drop KanbanBoard
-    children[#children + 1] = ui.kanban(board.columns, {
-        id = board.id,
-        on_move = "move_card",
-        on_open = "select_card",
+    local layout = stwdiu.state.get("layout") or "board"
+    local header = row({
+        ui.text(board.name, { bold = true }),
+        ui.button("New card", "new_card", { icon = "plus" }),
+        button("Import", "show_import", "file-plus"),
+        button("Boards & columns", "manage", "settings"),
+        ui.tabs(layout, {
+            { id = "board", label = "Columns" }, { id = "list", label = "List" }, { id = "drag", label = "Drag & drop" },
+        }, "layout"),
     })
+    if layout == "list" then return card_list(board, header) end
+    if layout ~= "drag" then return columns_view(board, header) end
+    return ui.column({
+        header,
+        ui.kanban(board.columns, { id = board.id, on_move = "move_card", on_open = "select_card" }),
+    }, { gap = 14 })
+end
 
-    return ui.column(children, { gap = 10 })
+local function manage_action(store, board, action, payload)
+    local col, index = find(board.columns, form.column)
+    if action == "name_form" then
+        form.rename = payload
+        form.suffix = field_suffix("name")
+        form.name = payload == "rename_board" and board.name or payload == "rename_column" and col.title or ""
+    elseif action == "cancel_name" then
+        form.rename = nil
+    elseif action == "switch_board" and find(store.boards, payload) then
+        store.active = payload
+        save(store)
+        view, form = { query = "", page = 1 }, nil
+    elseif action == "save_name" and form.rename then
+        local name = trim(form.name)
+        if name == "" then return stwdiu.app.notify("Enter a name first.") end
+        if form.rename == "board" then
+            store.active = next_id(store, "board")
+            store.boards[#store.boards + 1] = new_board(store.active, name)
+            view, form = { query = "", page = 1 }, nil
+        elseif form.rename == "column" then
+            repeat form.column = next_id(store, "column") until not find(board.columns, form.column)
+            board.columns[#board.columns + 1] = { id = form.column, title = name, cards = {} }
+        elseif form.rename == "rename_board" then
+            board.name = name
+        elseif form.rename == "rename_column" then
+            col.title = name
+        end
+        if form then form.rename = nil end
+        save(store)
+    elseif action == "confirm_delete" then
+        if form.confirm == "board" and #store.boards > 1 then
+            local _, pos = find(store.boards, board.id)
+            table.remove(store.boards, pos)
+            store.active = store.boards[1].id
+            view, form = { query = "", page = 1 }, nil
+            save(store)
+        elseif form.confirm == "column" and #board.columns > 1 then
+            table.remove(board.columns, index)
+            local dest = board.columns[1]
+            for _, card in ipairs(col.cards) do dest.cards[#dest.cards + 1] = card end
+            form.column, form.confirm = dest.id, nil
+            save(store)
+        end
+    end
+end
+
+local function import_docs(store, board, path)
+    local dest = find(board.columns, form.column)
+    local added = 0
+    for _, doc in ipairs(available(board)) do
+        if not path or path == doc.path then
+            dest.cards[#dest.cards + 1] = {
+                id = next_id(store, "card"), title = doc.title, path = doc.path,
+                detail = doc.kind == "text" and (doc.words .. " words") or nil,
+                badge = doc.kind == "manuscript" and "Manuscript" or "Draft", tone = "accent",
+            }
+            added = added + 1
+        end
+    end
+    if added > 0 then
+        save(store)
+        stwdiu.app.notify("Added " .. added .. (added == 1 and " card to " or " cards to ") .. dest.title)
+        if not path then form = nil end
+    end
 end
 
 function on_action(action, payload)
-    local store = load_store()
-    local board = active_board(store)
-
-    if action == "switch_board" and type(payload) == "string" and payload ~= "" then
-        store.active = payload
-        save_store(store)
-        stwdiu.state.set("selected_card", nil)
-        return
-    end
-
-    if action == "toggle_manage" then
-        stwdiu.state.set("show_manage", not (stwdiu.state.get("show_manage") == true))
-        return
-    end
-
-    if action == "select_target_col" and type(payload) == "string" then
-        stwdiu.state.set("target_col", payload)
-        return
-    end
-
-    if action == "draft_card_changed" then
-        stwdiu.state.set("draft_card_title", payload or "")
-        return
-    end
-
-    if action == "draft_col_changed" then
-        stwdiu.state.set("draft_col_title", payload or "")
-        return
-    end
-
-    if action == "draft_board_changed" then
-        stwdiu.state.set("draft_board_name", payload or "")
-        return
-    end
-
-    if action == "add_card" then
-        local title = trim(stwdiu.state.get("draft_card_title") or "")
-        if title == "" then
-            stwdiu.app.notify("Enter a card title first")
-            return
-        end
-        local col_id = stwdiu.state.get("target_col")
-        local dest = board.columns[1]
-        for _, col in ipairs(board.columns) do
-            if col.id == col_id then
-                dest = col
-                break
-            end
-        end
-        if dest then
-            dest.cards[#dest.cards + 1] = {
-                id = next_id(store, "card"),
-                title = title,
-                tone = "neutral",
-            }
-            save_store(store)
-            stwdiu.state.set("draft_card_title", "")
-        end
-        return
-    end
-
-    if action == "move_card" and type(payload) == "string" then
-        local ok, info = pcall(stwdiu.json.decode, payload)
-        if not ok or type(info) ~= "table" then
-            return
-        end
-        local _, src_idx, src_col, card = find_card(board, info.card)
-        if not card then
-            return
-        end
-        table.remove(src_col.cards, src_idx)
-        local dest_col = nil
-        for _, col in ipairs(board.columns) do
-            if col.id == info.column then
-                dest_col = col
-                break
-            end
-        end
-        if not dest_col then
-            dest_col = src_col
-        end
-        local pos = (tonumber(info.index) or 0) + 1
-        if pos < 1 then
-            pos = 1
-        elseif pos > #dest_col.cards + 1 then
-            pos = #dest_col.cards + 1
-        end
-        table.insert(dest_col.cards, pos, card)
-        save_store(store)
-        return
-    end
-
-    if action == "select_card" and type(payload) == "string" then
-        local current = stwdiu.state.get("selected_card")
-        if current == payload then
-            local _, _, _, card = find_card(board, payload)
-            if card and card.path and card.path ~= "" then
-                stwdiu.app.open(card.path, false)
-            end
-        else
-            stwdiu.state.set("selected_card", payload)
-        end
-        return
-    end
-
-    if action == "clear_selection" then
-        stwdiu.state.set("selected_card", nil)
-        return
-    end
-
-    if action == "open_linked" and type(payload) == "string" and payload ~= "" then
+    if action == "close" then
+        form = nil
+    elseif action == "layout" then
+        view.column = nil
+        view.page = 1
+        stwdiu.state.set("layout", payload)
+    elseif action == "show_column" then
+        view = { query = "", page = 1, column = payload }
+        stwdiu.state.set("layout", "list")
+    elseif action == "search" then
+        local state = form or view
+        state.query, state.page = payload, 1
+    elseif action == "page" then
+        local state = form or view
+        state.page = tonumber(payload)
+    elseif action == "open_linked" then
         stwdiu.app.open(payload, false)
-        return
-    end
-
-    if action == "cycle_tag" and type(payload) == "string" then
-        local _, _, _, card = find_card(board, payload)
-        if card then
-            local tag = next_tag(card.badge)
-            card.badge = tag.badge
-            card.tone = tag.tone
-            save_store(store)
-        end
-        return
-    end
-
-    if action == "delete_card" and type(payload) == "string" then
-        local _, idx, col = find_card(board, payload)
-        if col and idx then
-            table.remove(col.cards, idx)
-            save_store(store)
-            stwdiu.state.set("selected_card", nil)
-        end
-        return
-    end
-
-    if action == "add_column" then
-        local title = trim(stwdiu.state.get("draft_col_title") or "")
-        if title == "" then
-            stwdiu.app.notify("Enter a column name first")
-            return
-        end
-        board.columns[#board.columns + 1] = {
-            id = next_id(store, slugify(title)),
-            title = title,
-            cards = {},
-        }
-        save_store(store)
-        stwdiu.state.set("draft_col_title", "")
-        return
-    end
-
-    if action == "delete_column" and type(payload) == "string" then
-        if #board.columns <= 1 then
-            return
-        end
-        for i, col in ipairs(board.columns) do
-            if col.id == payload then
-                table.remove(board.columns, i)
-                save_store(store)
-                break
+    elseif form and (action == "title" or action == "note" or action == "tag" or action == "name") then
+        form[action] = payload
+    elseif form and action == "column" then
+        form.column, form.rename = payload, nil
+    elseif form and action == "ask_delete" then
+        form.confirm = payload
+    elseif form and action == "keep" then
+        form.confirm = nil
+    else
+        local store, board = load_board()
+        local first = (find(board.columns, view.column) or board.columns[1]).id
+        if action == "manage" then
+            form = { mode = "manage", column = first }
+        elseif action == "show_import" then
+            form = { mode = "import", column = first, query = "", page = 1, suffix = field_suffix("import") }
+        elseif action == "new_card" then
+            form = new_card(payload or first)
+        elseif action == "select_card" then
+            local card, col = find_card(board, payload)
+            if card then
+                form = new_card(col.id, card.badge)
+                form.id, form.title, form.note = card.id, card.title, card.detail or ""
             end
-        end
-        return
-    end
-
-    if action == "add_board" then
-        local name = trim(stwdiu.state.get("draft_board_name") or "")
-        if name == "" then
-            name = "Board " .. tostring(#store.boards + 1)
-        end
-        local id = next_id(store, "board")
-        store.boards[#store.boards + 1] = {
-            id = id,
-            name = name,
-            columns = parse_default_columns(),
-        }
-        store.active = id
-        save_store(store)
-        stwdiu.state.set("draft_board_name", "")
-        stwdiu.state.set("selected_card", nil)
-        return
-    end
-
-    if action == "delete_board" then
-        if #store.boards <= 1 then
-            return
-        end
-        for i, b in ipairs(store.boards) do
-            if b.id == board.id then
-                table.remove(store.boards, i)
-                store.active = store.boards[1].id
-                save_store(store)
-                stwdiu.state.set("selected_card", nil)
-                break
+        elseif action == "move_card" then
+            local ok, info = pcall(stwdiu.json.decode, payload)
+            if not ok or type(info) ~= "table" then return end
+            local card, col, index = find_card(board, info.card)
+            local dest = find(board.columns, info.column)
+            if card and dest then
+                move(card, col, index, dest, (tonumber(info.index) or 0) + 1)
+                save(store)
             end
-        end
-        return
-    end
-
-    if action == "import_vault" then
-        local docs = stwdiu.vault.list()
-        local existing = {}
-        for _, col in ipairs(board.columns) do
-            for _, card in ipairs(col.cards) do
-                if card.path then
-                    existing[card.path] = true
+        elseif form and form.mode == "manage" then
+            manage_action(store, board, action, payload)
+        elseif form and form.mode == "import" and action == "import" then
+            import_docs(store, board, payload)
+        elseif form and form.mode == "card" then
+            local card, col, index = find_card(board, form.id)
+            if action == "save_card" then
+                if trim(form.title) == "" then return stwdiu.app.notify("Enter a card title first.") end
+                local dest = find(board.columns, form.column)
+                if not card then
+                    card = { id = next_id(store, "card") }
+                    dest.cards[#dest.cards + 1] = card
+                elseif col ~= dest then
+                    move(card, col, index, dest)
                 end
-            end
-        end
-        local added = 0
-        local dest = board.columns[1]
-        if dest then
-            for _, doc in ipairs(docs) do
-                if (doc.kind == "text" or doc.kind == "manuscript") and not existing[doc.path] then
-                    dest.cards[#dest.cards + 1] = {
-                        id = next_id(store, "card"),
-                        title = doc.title,
-                        detail = tostring(doc.words or 0) .. " words",
-                        badge = doc.kind == "manuscript" and "Manuscript" or "Draft",
-                        tone = doc.kind == "manuscript" and "accent" or "neutral",
-                        path = doc.path,
-                    }
-                    existing[doc.path] = true
-                    added = added + 1
+                card.title = trim(form.title)
+                card.detail = trim(form.note) ~= "" and trim(form.note) or nil
+                local tag = find(tags, form.tag)
+                if tag and form.tag ~= card.badge then
+                    card.badge = tag.id ~= "none" and tag.title or nil
+                    card.tone = tag.tone
                 end
+                save(store)
+                if not form.id then stwdiu.app.notify("Added card to " .. dest.title .. ".") end
+                form = payload == "again" and new_card(dest.id, form.tag) or nil
+            elseif action == "confirm_delete" and form.confirm == "card" and card then
+                table.remove(col.cards, index)
+                save(store)
+                form = nil
             end
         end
-        if added > 0 then
-            save_store(store)
-            stwdiu.app.notify("Imported " .. tostring(added) .. " documents to " .. dest.title)
-        else
-            stwdiu.app.notify("All vault drafts are already on this board")
-        end
-        return
     end
 end

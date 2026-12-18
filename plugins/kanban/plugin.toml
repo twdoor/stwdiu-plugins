@@ -1,9 +1,9 @@
 version = 2
 id = "official.kanban"
 name = "Kanban Board"
-description = "Interactive drag-and-drop Kanban boards saved per vault, with custom columns, priority tags, and 1-click vault chapter/document import."
+description = "Organize drafts in columns, search cards, or drag them between stages. Link texts and manuscripts from your vault."
 author = "Stwdiu"
-plugin_version = "1.0.0"
+plugin_version = "1.1.0"
 icon = "columns"
 entry = "main.lua"
 permissions = ["vault.read"]
@@ -11,7 +11,7 @@ permissions = ["vault.read"]
 [[views]]
 id = "board"
 name = "Kanban Board"
-description = "Drag-and-drop columns and cards synced to this vault"
+description = "Change a card’s column with Edit or switch to Drag & drop"
 icon = "columns"
 placement = "page"
 handler = "render_board"

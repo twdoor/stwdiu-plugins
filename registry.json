@@ -6,9 +6,9 @@
       "id": "official.canvas",
       "folder": "canvas",
       "name": "Infinite Canvas",
-      "description": "GPU-accelerated infinite whiteboard and branching mind maps saved per vault, with sticky notes, shapes, connectors, freehand pen, and vault doc import.",
+      "description": "Sketch on a whiteboard or build a mind map. Add vault documents as notes or branches alongside your own ideas.",
       "author": "Stwdiu",
-      "plugin_version": "1.0.0",
+      "plugin_version": "1.1.0",
       "manifest_version": 2,
       "min_app_version": "0.8.0",
       "icon": "layers",
@@ -23,13 +23,13 @@
       "files": [
         {
           "path": "main.lua",
-          "sha256": "0fe20ed0e0d1bc1f484d0404e1ff75c1d6225da18b9ca5829a376f3ec7d48454",
-          "size": 16422
+          "sha256": "a2d8dfcde0bfe3fa4021ac679560e3dc6470bff084140f0ce3c2d093273f66d5",
+          "size": 17848
         },
         {
           "path": "plugin.toml",
-          "sha256": "015ca7034a95e3c60de31dff4267baeb14a6281fd18e1f5b622bc8d6736f488b",
-          "size": 1081
+          "sha256": "5f4e31ac6322c35e2b1e0b32e1f9c2ff433761ce2ec017f3fd45b3ad82bb1b7f",
+          "size": 1039
         }
       ]
     },
@@ -119,9 +119,9 @@
       "id": "official.kanban",
       "folder": "kanban",
       "name": "Kanban Board",
-      "description": "Interactive drag-and-drop Kanban boards saved per vault, with custom columns, priority tags, and 1-click vault chapter/document import.",
+      "description": "Organize drafts in columns, search cards, or drag them between stages. Link texts and manuscripts from your vault.",
       "author": "Stwdiu",
-      "plugin_version": "1.0.0",
+      "plugin_version": "1.1.0",
       "manifest_version": 2,
       "min_app_version": "0.8.0",
       "icon": "columns",
@@ -136,13 +136,13 @@
       "files": [
         {
           "path": "main.lua",
-          "sha256": "5cbebb7a2b0c657fd58bd61475b245608d3c1ff04f5acad35cd48a7b04e4b368",
-          "size": 15674
+          "sha256": "a0f973924d13b56edd836c8edc4445c01ce3724e681e7bd2c5f66f8fe681efaa",
+          "size": 21435
         },
         {
           "path": "plugin.toml",
-          "sha256": "5ab8b4f0c1fd3c400e99148cea36342d72981788cbc8a92b5bba4e8fdf5bfde5",
-          "size": 886
+          "sha256": "770ff24a1b56973cc6fbea297830fff0288192890e726ff3c4123b840981cb18",
+          "size": 872
         }
       ]
     },
@@ -202,9 +202,9 @@
       "id": "official.writing-sprints",
       "folder": "writing-sprints",
       "name": "Writing Sprints",
-      "description": "Pomodoro focus timer, live sprint word-count tracker, and book deadline calculator saved per vault.",
+      "description": "Focus timer, live word counter, sprint history and word goals for each vault.",
       "author": "Stwdiu",
-      "plugin_version": "1.0.0",
+      "plugin_version": "1.1.0",
       "manifest_version": 2,
       "min_app_version": "0.8.0",
       "icon": "clock",
@@ -219,13 +219,13 @@
       "files": [
         {
           "path": "main.lua",
-          "sha256": "e43575dcabbbaa39d086749a115ab54222d90844750fed470afa704980477c5e",
-          "size": 7092
+          "sha256": "2f151e2c3ad187ace538d5738ac8f074a8d0b1e0b2f8051295cd36d53058cc03",
+          "size": 9519
         },
         {
           "path": "plugin.toml",
-          "sha256": "2e40877a6073a807323eac7c8ce3902992d58e07f8e638ee4c79a65dc2198486",
-          "size": 1790
+          "sha256": "f2583ca375975b4b2787fb795c6cfba7306751b5a3053c8ab6d488c8ec668bbd",
+          "size": 1703
         }
       ]
     }
