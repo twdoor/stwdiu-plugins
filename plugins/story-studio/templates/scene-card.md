@@ -7,8 +7,6 @@
 
 ## Premise
 
-What changes by the end of this scene?
-
 ## Beats
 
 - [ ] Opening hook

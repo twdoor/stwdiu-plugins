@@ -3,7 +3,7 @@ id = "official.character-sheet"
 name = "Character Sheet"
 description = "Structured character dossier template with custom creation fields (role, age, goal, conflict) and styled overview, arc, background, and relationship sections."
 author = "Stwdiu"
-plugin_version = "1.0.1"
+plugin_version = "1.0.2"
 icon = "user"
 
 [[templates]]

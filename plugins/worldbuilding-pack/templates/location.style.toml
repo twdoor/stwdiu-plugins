@@ -2,8 +2,7 @@ width = 740
 header_badge = "Location"
 
 [sections."At a Glance"]
-layout = "grid"
-columns = 2
+layout = "fields"
 tone = "neutral"
 
 [sections."Atmosphere & Sensory Details"]
@@ -21,4 +20,3 @@ tone = "neutral"
 [sections."Local Figures & Rumors"]
 layout = "collapsed"
 tone = "neutral"
-icon = "note"

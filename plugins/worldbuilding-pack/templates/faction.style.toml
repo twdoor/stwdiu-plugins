@@ -2,8 +2,7 @@ width = 740
 header_badge = "Faction"
 
 [sections."Faction Profile"]
-layout = "grid"
-columns = 2
+layout = "fields"
 tone = "neutral"
 
 [sections."Creed & Goals"]
@@ -21,4 +20,3 @@ tone = "neutral"
 [sections.Secrets]
 layout = "collapsed"
 tone = "neutral"
-icon = "note"
