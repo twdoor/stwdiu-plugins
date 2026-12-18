@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "repository": "https://github.com/twdoor/stwdiu-plugins",
+  "plugins": [
+    {
+      "id": "official.character-sheet",
+      "folder": "character-sheet",
+      "name": "Character Sheet",
+      "description": "Structured character dossier template with custom creation fields (role, age, goal, conflict) and styled overview, arc, background, and relationship sections.",
+      "author": "Stwdiu",
+      "plugin_version": "1.0.0",
+      "manifest_version": 2,
+      "min_app_version": "0.8.0",
+      "icon": "user",
+      "permissions": [],
+      "capabilities": [
+        "1 template"
+      ],
+      "files": [
+        {
+          "path": "plugin.toml",
+          "sha256": "10c0d5574fe14f890d9ed90cda20df21c93ce4f9b7304ba8dc2d6dea2098b300",
+          "size": 1048
+        },
+        {
+          "path": "templates/character-sheet.md",
+          "sha256": "9c2afd33c650af24206b1f88506176e4ce07fb63bc9bb0facc80497fadc57dd3",
+          "size": 253
+        },
+        {
+          "path": "templates/character-sheet.style.toml",
+          "sha256": "cfe9f6319831fd077a4ad24134bf3c0e2976d3c789136885c45b8ee53e3ba30b",
+          "size": 410
+        }
+      ]
+    },
+    {
+      "id": "official.story-studio",
+      "folder": "story-studio",
+      "name": "Story Studio",
+      "description": "Complete writing addon: scene templates with custom fields, prose inspector side panel, story dashboard, custom timeline & progress blocks, commands, hooks, theme, and chapbook export style.",
+      "author": "Stwdiu",
+      "plugin_version": "1.0.0",
+      "manifest_version": 2,
+      "min_app_version": "0.8.0",
+      "icon": "sparkles",
+      "permissions": [
+        "vault.read",
+        "vault.write",
+        "editor.write"
+      ],
+      "capabilities": [
+        "1 template",
+        "4 commands",
+        "2 views",
+        "2 blocks",
+        "1 theme",
+        "1 export style",
+        "hooks",
+        "Lua"
+      ],
+      "files": [
+        {
+          "path": "exports/chapbook.css",
+          "sha256": "993d4af9411dfa1f66d6c77d473b8226fecb3f96947fb37a1cfc7486c9e01e03",
+          "size": 139
+        },
+        {
+          "path": "exports/chapbook.toml",
+          "sha256": "4ad20a23b2c8c3595cfe345d8fb11f32443ebd56733b3602ffffdd414cbcecb8",
+          "size": 374
+        },
+        {
+          "path": "main.lua",
+          "sha256": "f202e8a76f6accc3cf188239461bd4fa7ba6e3df2c0b601dbcc66f88630772fe",
+          "size": 13370
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "2a516be58e47d3df27dec0cdbb6194c8a8d6b29d0d17cfb394361b1afc85f108",
+          "size": 3923
+        },
+        {
+          "path": "templates/scene-card.md",
+          "sha256": "878b1e66d4315c80d677126ef20d4916d6c6dd4b4b8f311826d78cc634b6d8c2",
+          "size": 271
+        },
+        {
+          "path": "templates/scene-card.style.toml",
+          "sha256": "0264a4f1ba17297fdf0c693a295858e6dd91808edc141dbc0a85553b7ef62e93",
+          "size": 431
+        },
+        {
+          "path": "themes/sepia-study.toml",
+          "sha256": "d1f04cdefa7269377658eca45370c2f37497646fdb9a807fb7c7a44d906c1769",
+          "size": 247
+        }
+      ]
+    },
+    {
+      "id": "official.worldbuilding-pack",
+      "folder": "worldbuilding-pack",
+      "name": "Worldbuilding Pack",
+      "description": "Location and Faction templates with custom fields, a live callout fenced Markdown block, and a quick-insert command for lore notes.",
+      "author": "Stwdiu",
+      "plugin_version": "1.0.0",
+      "manifest_version": 2,
+      "min_app_version": "0.8.0",
+      "icon": "compass",
+      "permissions": [
+        "editor.write"
+      ],
+      "capabilities": [
+        "2 templates",
+        "1 command",
+        "1 block",
+        "Lua"
+      ],
+      "files": [
+        {
+          "path": "main.lua",
+          "sha256": "8cbadda491cdfda75fa718cb312f694dc4de8e465693e8b571830644745a749f",
+          "size": 2202
+        },
+        {
+          "path": "plugin.toml",
+          "sha256": "4d3e050a6cd5f7a9db7bebfc2459f7834418681fb4e0e786ff4b6948a0799127",
+          "size": 1861
+        },
+        {
+          "path": "templates/faction.md",
+          "sha256": "8dc8dd40de3f5afeea11847c6d32599185d5e10ecee9ffc195b6c15e00759702",
+          "size": 262
+        },
+        {
+          "path": "templates/faction.style.toml",
+          "sha256": "0832d995ca121c39c4931afa8e750a5fdcc5627791509b8eee7bc1cf5b842e7a",
+          "size": 425
+        },
+        {
+          "path": "templates/location.md",
+          "sha256": "fcdee8ea7efa7b64bd86ccd9e532a78f1be1d31a43430db9963385ec09d90c89",
+          "size": 290
+        },
+        {
+          "path": "templates/location.style.toml",
+          "sha256": "c188e70842aa5ad6078986d411a41ba3447513ba53ae876fe5a32da35172ca6d",
+          "size": 447
+        }
+      ]
+    }
+  ]
+}

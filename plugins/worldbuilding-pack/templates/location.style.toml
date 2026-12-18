@@ -1,0 +1,27 @@
+width = 740
+header_badge = "Location"
+
+[sections."At a Glance"]
+layout = "grid"
+columns = 2
+tone = "accent"
+icon = "map-pin"
+
+[sections."Atmosphere & Sensory Details"]
+layout = "callout"
+tone = "accent"
+icon = "compass"
+
+[sections.Landmarks]
+layout = "card"
+icon = "globe"
+
+[sections."History & Folklore"]
+layout = "card"
+tone = "success"
+icon = "book-open"
+
+[sections."Local Figures & Rumors"]
+layout = "collapsed"
+tone = "neutral"
+icon = "note"

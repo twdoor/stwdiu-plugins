@@ -1,0 +1,27 @@
+width = 740
+header_badge = "Faction"
+
+[sections."Faction Profile"]
+layout = "grid"
+columns = 2
+tone = "accent"
+icon = "flag"
+
+[sections."Creed & Goals"]
+layout = "callout"
+tone = "accent"
+icon = "target"
+
+[sections."Structure & Resources"]
+layout = "card"
+icon = "layers"
+
+[sections."Allies & Rivals"]
+layout = "card"
+tone = "success"
+icon = "users"
+
+[sections.Secrets]
+layout = "collapsed"
+tone = "warning"
+icon = "warning"

@@ -1,0 +1,41 @@
+version = 2
+id = "official.character-sheet"
+name = "Character Sheet"
+description = "Structured character dossier template with custom creation fields (role, age, goal, conflict) and styled overview, arc, background, and relationship sections."
+author = "Stwdiu"
+plugin_version = "1.0.0"
+icon = "user"
+
+[[templates]]
+id = "character-sheet"
+name = "character sheet"
+description = "Structured profile for protagonists, antagonists, and supporting cast"
+icon = "user"
+default_folder = "Characters"
+starter = "templates/character-sheet.md"
+style = "templates/character-sheet.style.toml"
+
+[[templates.fields]]
+key = "role"
+label = "Role"
+kind = "select"
+options = ["Protagonist", "Antagonist", "Supporting", "Minor"]
+default = "Supporting"
+
+[[templates.fields]]
+key = "age"
+label = "Age"
+placeholder = "e.g. 28"
+default = ""
+
+[[templates.fields]]
+key = "goal"
+label = "Primary Goal"
+placeholder = "What do they want most?"
+default = ""
+
+[[templates.fields]]
+key = "conflict"
+label = "Core Conflict"
+placeholder = "What stands in their way?"
+default = ""

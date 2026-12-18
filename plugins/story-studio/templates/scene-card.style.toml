@@ -1,0 +1,26 @@
+width = 760
+header_badge = "Scene Card"
+accent = "#c88a4b"
+scene_break = "◇  ◇  ◇"
+
+[sections."Scene Snapshot"]
+layout = "grid"
+columns = 2
+tone = "accent"
+icon = "bookmark"
+
+[sections.Premise]
+layout = "callout"
+tone = "accent"
+icon = "sparkles"
+badge = "Core Beat"
+
+[sections.Beats]
+layout = "checklist"
+tone = "success"
+icon = "list-checks"
+
+[sections."Revision Notes"]
+layout = "collapsed"
+tone = "warning"
+icon = "note"

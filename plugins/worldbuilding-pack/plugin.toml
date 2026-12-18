@@ -1,0 +1,76 @@
+version = 2
+id = "official.worldbuilding-pack"
+name = "Worldbuilding Pack"
+description = "Location and Faction templates with custom fields, a live callout fenced Markdown block, and a quick-insert command for lore notes."
+author = "Stwdiu"
+plugin_version = "1.0.0"
+icon = "compass"
+entry = "main.lua"
+permissions = ["editor.write"]
+
+[[templates]]
+id = "location"
+name = "location"
+description = "Place dossier with region, atmosphere, landmarks, and local lore"
+icon = "map-pin"
+default_folder = "Locations"
+starter = "templates/location.md"
+style = "templates/location.style.toml"
+
+[[templates.fields]]
+key = "region"
+label = "Region / Realm"
+placeholder = "e.g. Northern Marches"
+default = ""
+
+[[templates.fields]]
+key = "climate"
+label = "Climate / Atmosphere"
+placeholder = "e.g. Misty highlands, cold winds"
+default = ""
+
+[[templates.fields]]
+key = "significance"
+label = "Story Significance"
+placeholder = "Why does this place matter?"
+default = ""
+
+[[templates]]
+id = "faction"
+name = "faction"
+description = "Organization or guild profile with leadership, territory, and rivalries"
+icon = "flag"
+default_folder = "Factions"
+starter = "templates/faction.md"
+style = "templates/faction.style.toml"
+
+[[templates.fields]]
+key = "leader"
+label = "Leader"
+placeholder = "Who leads or speaks for them?"
+default = ""
+
+[[templates.fields]]
+key = "base"
+label = "Stronghold / Base"
+placeholder = "Where are they headquartered?"
+default = ""
+
+[[templates.fields]]
+key = "alignment"
+label = "Stance"
+kind = "select"
+options = ["Allied", "Neutral", "Rival", "Hostile", "Secretive"]
+default = "Neutral"
+
+[[commands]]
+id = "insert-callout"
+name = "Insert lore callout block"
+description = "Insert a styled callout fenced block at the caret"
+icon = "info"
+context = "editor"
+handler = "insert_callout"
+
+[[blocks]]
+language = "callout"
+handler = "render_callout_block"

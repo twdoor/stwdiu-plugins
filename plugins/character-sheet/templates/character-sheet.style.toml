@@ -1,0 +1,27 @@
+width = 740
+header_badge = "Character Sheet"
+
+[sections.Overview]
+layout = "grid"
+columns = 2
+tone = "accent"
+icon = "user"
+
+[sections."Motivation & Arc"]
+layout = "callout"
+tone = "accent"
+icon = "sparkles"
+
+[sections.Background]
+layout = "card"
+icon = "book-open"
+
+[sections.Relationships]
+layout = "card"
+tone = "success"
+icon = "users"
+
+[sections.Notes]
+layout = "collapsed"
+tone = "neutral"
+icon = "note"
