@@ -340,7 +340,7 @@ function render_timeline_block(source)
             tone = "muted",
         })
     end
-    return ui.card({ title = "Timeline", icon = "clock", tone = "accent" }, {
+    return ui.card({ title = "Timeline", icon = "clock" }, {
         ui.timeline(items),
     })
 end
@@ -371,5 +371,5 @@ function render_progress_block(source)
             tone = "muted",
         })
     end
-    return ui.card({ title = "Milestones", icon = "target", tone = "success" }, bars)
+    return ui.card({ title = "Milestones", icon = "target" }, bars)
 end

@@ -4,22 +4,19 @@ header_badge = "Character Sheet"
 [sections.Overview]
 layout = "grid"
 columns = 2
-tone = "accent"
-icon = "user"
+tone = "neutral"
 
 [sections."Motivation & Arc"]
 layout = "callout"
 tone = "accent"
-icon = "sparkles"
 
 [sections.Background]
 layout = "card"
-icon = "book-open"
+tone = "neutral"
 
 [sections.Relationships]
 layout = "card"
-tone = "success"
-icon = "users"
+tone = "neutral"
 
 [sections.Notes]
 layout = "collapsed"

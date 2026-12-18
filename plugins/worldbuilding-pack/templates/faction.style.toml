@@ -4,24 +4,21 @@ header_badge = "Faction"
 [sections."Faction Profile"]
 layout = "grid"
 columns = 2
-tone = "accent"
-icon = "flag"
+tone = "neutral"
 
 [sections."Creed & Goals"]
 layout = "callout"
 tone = "accent"
-icon = "target"
 
 [sections."Structure & Resources"]
 layout = "card"
-icon = "layers"
+tone = "neutral"
 
 [sections."Allies & Rivals"]
 layout = "card"
-tone = "success"
-icon = "users"
+tone = "neutral"
 
 [sections.Secrets]
 layout = "collapsed"
-tone = "warning"
-icon = "warning"
+tone = "neutral"
+icon = "note"

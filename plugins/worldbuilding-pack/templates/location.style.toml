@@ -4,22 +4,19 @@ header_badge = "Location"
 [sections."At a Glance"]
 layout = "grid"
 columns = 2
-tone = "accent"
-icon = "map-pin"
+tone = "neutral"
 
 [sections."Atmosphere & Sensory Details"]
 layout = "callout"
 tone = "accent"
-icon = "compass"
 
 [sections.Landmarks]
 layout = "card"
-icon = "globe"
+tone = "neutral"
 
 [sections."History & Folklore"]
 layout = "card"
-tone = "success"
-icon = "book-open"
+tone = "neutral"
 
 [sections."Local Figures & Rumors"]
 layout = "collapsed"

@@ -8,7 +8,7 @@
       "name": "Character Sheet",
       "description": "Structured character dossier template with custom creation fields (role, age, goal, conflict) and styled overview, arc, background, and relationship sections.",
       "author": "Stwdiu",
-      "plugin_version": "1.0.0",
+      "plugin_version": "1.0.1",
       "manifest_version": 2,
       "min_app_version": "0.8.0",
       "icon": "user",
@@ -19,7 +19,7 @@
       "files": [
         {
           "path": "plugin.toml",
-          "sha256": "10c0d5574fe14f890d9ed90cda20df21c93ce4f9b7304ba8dc2d6dea2098b300",
+          "sha256": "484396f25c4ccfc14daff7c1ab755c68e3751ebe4136d2c37392624f270611eb",
           "size": 1048
         },
         {
@@ -29,8 +29,8 @@
         },
         {
           "path": "templates/character-sheet.style.toml",
-          "sha256": "cfe9f6319831fd077a4ad24134bf3c0e2976d3c789136885c45b8ee53e3ba30b",
-          "size": 410
+          "sha256": "1b0b5adac81549b728d2d65871521e468606907c3547cae4c1e094a83f2def0a",
+          "size": 362
         }
       ]
     },
@@ -40,7 +40,7 @@
       "name": "Story Studio",
       "description": "Complete writing addon: scene templates with custom fields, prose inspector side panel, story dashboard, custom timeline & progress blocks, commands, hooks, theme, and chapbook export style.",
       "author": "Stwdiu",
-      "plugin_version": "1.0.0",
+      "plugin_version": "1.0.1",
       "manifest_version": 2,
       "min_app_version": "0.8.0",
       "icon": "sparkles",
@@ -72,12 +72,12 @@
         },
         {
           "path": "main.lua",
-          "sha256": "f202e8a76f6accc3cf188239461bd4fa7ba6e3df2c0b601dbcc66f88630772fe",
-          "size": 13370
+          "sha256": "dbd68433dd967997e89e70f7155af11641a55d1da59517bab802da3a2470dbab",
+          "size": 13335
         },
         {
           "path": "plugin.toml",
-          "sha256": "2a516be58e47d3df27dec0cdbb6194c8a8d6b29d0d17cfb394361b1afc85f108",
+          "sha256": "774b51193430ae42ec2286beb81793f4e5b2db0f28b978f7812d81b93b9b7cec",
           "size": 3923
         },
         {
@@ -87,8 +87,8 @@
         },
         {
           "path": "templates/scene-card.style.toml",
-          "sha256": "0264a4f1ba17297fdf0c693a295858e6dd91808edc141dbc0a85553b7ef62e93",
-          "size": 431
+          "sha256": "20b82ccb8e22f28909ffbebf97d68402be1df9e4dda12b9deea402f34643e5cc",
+          "size": 336
         },
         {
           "path": "themes/sepia-study.toml",
@@ -103,7 +103,7 @@
       "name": "Worldbuilding Pack",
       "description": "Location and Faction templates with custom fields, a live callout fenced Markdown block, and a quick-insert command for lore notes.",
       "author": "Stwdiu",
-      "plugin_version": "1.0.0",
+      "plugin_version": "1.0.1",
       "manifest_version": 2,
       "min_app_version": "0.8.0",
       "icon": "compass",
@@ -124,7 +124,7 @@
         },
         {
           "path": "plugin.toml",
-          "sha256": "4d3e050a6cd5f7a9db7bebfc2459f7834418681fb4e0e786ff4b6948a0799127",
+          "sha256": "253a5843447f65430a56f24a4e2a7f7f1a86742fe13455cb7fc2e5fd318f7117",
           "size": 1861
         },
         {
@@ -134,8 +134,8 @@
         },
         {
           "path": "templates/faction.style.toml",
-          "sha256": "0832d995ca121c39c4931afa8e750a5fdcc5627791509b8eee7bc1cf5b842e7a",
-          "size": 425
+          "sha256": "66f86dd703eb664a18019b7f1166d0402991116f3f3716b4cc061cb567ded6e8",
+          "size": 379
         },
         {
           "path": "templates/location.md",
@@ -144,8 +144,8 @@
         },
         {
           "path": "templates/location.style.toml",
-          "sha256": "c188e70842aa5ad6078986d411a41ba3447513ba53ae876fe5a32da35172ca6d",
-          "size": 447
+          "sha256": "2b1333c9fb0c30b54160e91afe151d58bf74896341d317a35536156b23525f6d",
+          "size": 397
         }
       ]
     }

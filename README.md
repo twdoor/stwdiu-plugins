@@ -8,9 +8,9 @@ Users can enable **Settings → Plugins → Official plugins** inside Stwdiu (Li
 
 | Folder | ID | Version | Description |
 | --- | --- | --- | --- |
-| [`plugins/story-studio`](plugins/story-studio) | `official.story-studio` | `1.0.0` | Scene templates with custom fields, Prose Inspector side panel, Story Dashboard, `timeline` & `progress` live Markdown blocks, commands, hooks, Sepia Study theme, and Chapbook export style. |
-| [`plugins/character-sheet`](plugins/character-sheet) | `official.character-sheet` | `1.0.0` | Structured character dossier template with creation fields (role, age, goal, conflict) and styled overview, arc, background, and relationship sections. |
-| [`plugins/worldbuilding-pack`](plugins/worldbuilding-pack) | `official.worldbuilding-pack` | `1.0.0` | Location and Faction templates with custom fields plus a live `callout` Markdown block and quick-insert command for lore notes. |
+| [`plugins/story-studio`](plugins/story-studio) | `official.story-studio` | `1.0.1` | Scene templates with custom fields, Prose Inspector side panel, Story Dashboard, `timeline` & `progress` live Markdown blocks, commands, hooks, Sepia Study theme, and Chapbook export style. |
+| [`plugins/character-sheet`](plugins/character-sheet) | `official.character-sheet` | `1.0.1` | Structured character dossier template with creation fields (role, age, goal, conflict) and styled overview, arc, background, and relationship sections. |
+| [`plugins/worldbuilding-pack`](plugins/worldbuilding-pack) | `official.worldbuilding-pack` | `1.0.1` | Location and Faction templates with custom fields plus a live `callout` Markdown block and quick-insert command for lore notes. |
 
 ## Adding or Updating a Plugin
 
