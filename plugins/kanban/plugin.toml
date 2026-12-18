@@ -1,32 +1,25 @@
 version = 2
 id = "official.kanban"
-name = "Kanban Board"
-description = "Organize drafts in columns, search cards, or drag them between stages. Link texts and manuscripts from your vault."
+name = "Kanban"
+description = "Plan work on a board. Each list is a Markdown heading and each card is a task."
 author = "Stwdiu"
-plugin_version = "1.1.0"
+plugin_version = "1.2.0"
+min_app_version = "0.9.0-pre.2"
 icon = "columns"
 entry = "main.lua"
-permissions = ["vault.read"]
+permissions = ["vault.read", "editor.write"]
+
+[[templates]]
+id = "board"
+name = "Kanban board"
+description = "Start with To do, Doing and Done."
+default_folder = "Boards"
+starter = "board.md"
 
 [[views]]
 id = "board"
-name = "Kanban Board"
-description = "Change a card’s column with Edit or switch to Drag & drop"
+name = "Kanban"
 icon = "columns"
 placement = "page"
+template = "board"
 handler = "render_board"
-
-[[commands]]
-id = "open-board"
-name = "Open Kanban Board"
-description = "Open the vault's interactive Kanban board"
-icon = "columns"
-context = "vault"
-handler = "open_board"
-
-[[settings]]
-key = "default_columns"
-label = "Default columns for new boards"
-description = "Comma-separated column titles used when creating a new board"
-kind = "string"
-default = "Backlog, Drafting, Revising, Done"

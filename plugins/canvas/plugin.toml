@@ -1,41 +1,41 @@
 version = 2
 id = "official.canvas"
-name = "Infinite Canvas"
-description = "Sketch on a whiteboard or build a mind map. Add vault documents as notes or branches alongside your own ideas."
+name = "Canvas"
+description = "Sketch on a whiteboard or arrange ideas in a mind map. Save each one as a vault document."
 author = "Stwdiu"
-plugin_version = "1.1.0"
+plugin_version = "1.2.0"
+min_app_version = "0.9.0-pre.2"
 icon = "layers"
 entry = "main.lua"
-permissions = ["vault.read"]
+permissions = ["vault.read", "editor.write"]
+
+[[templates]]
+id = "whiteboard"
+name = "Whiteboard"
+description = "Draw, connect shapes and arrange sticky notes."
+default_folder = "Boards"
+starter = "whiteboard.md"
+
+[[templates]]
+id = "mindmap"
+name = "Mind map"
+icon = "compass"
+description = "Branch out from a central idea."
+default_folder = "Boards"
+starter = "mindmap.md"
 
 [[views]]
 id = "whiteboard"
-name = "Infinite Canvas"
-description = "Choose a tool, then draw. Double-click a shape to edit its text."
+name = "Whiteboard"
 icon = "layers"
 placement = "page"
+template = "whiteboard"
 handler = "render_whiteboard"
 
 [[views]]
 id = "mindmap"
-name = "Mind Map"
-description = "Tab adds a child · Enter adds a sibling · F2 renames a topic"
+name = "Mind map"
 icon = "compass"
 placement = "page"
+template = "mindmap"
 handler = "render_mindmap"
-
-[[commands]]
-id = "open-canvas"
-name = "Open Infinite Canvas"
-description = "Open the vault's infinite whiteboard canvas"
-icon = "layers"
-context = "vault"
-handler = "open_canvas"
-
-[[commands]]
-id = "open-mindmap"
-name = "Open Mind Map"
-description = "Open the vault's infinite branching mind map"
-icon = "compass"
-context = "vault"
-handler = "open_mindmap"

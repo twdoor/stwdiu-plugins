@@ -1,44 +1,21 @@
 version = 2
 id = "official.writing-sprints"
 name = "Writing Sprints"
-description = "Focus timer, live word counter, sprint history and word goals for each vault."
+description = "Start a timed writing session and track words beside your draft."
 author = "Stwdiu"
-plugin_version = "1.1.0"
+plugin_version = "1.2.0"
+min_app_version = "0.9.0-pre.2"
 icon = "clock"
 entry = "main.lua"
 permissions = ["vault.read"]
 
 [[views]]
 id = "timer"
-name = "Writing Sprint"
+name = "Sprints"
 description = "Focus timer and live word count"
 icon = "clock"
 placement = "panel"
 handler = "render_panel"
-
-[[views]]
-id = "tracker"
-name = "Sprint Tracker"
-description = "Focus timer, vault progress and session history"
-icon = "target"
-placement = "page"
-handler = "render_page"
-
-[[commands]]
-id = "toggle-sprint-panel"
-name = "Toggle Writing Sprint Timer"
-description = "Open or close the Pomodoro writing sprint side panel"
-icon = "clock"
-context = "document"
-handler = "toggle_panel"
-
-[[commands]]
-id = "open-sprint-tracker"
-name = "Open Sprint & Goal Tracker"
-description = "See sprint history and progress toward your vault word goal"
-icon = "target"
-context = "vault"
-handler = "open_tracker"
 
 [[settings]]
 key = "focus_minutes"
@@ -76,7 +53,7 @@ max = 10
 [[settings]]
 key = "book_word_goal"
 label = "Vault word goal"
-description = "Total words across all vault texts"
+description = "Total words across plain text drafts"
 kind = "number"
 default = 50000
 min = 500

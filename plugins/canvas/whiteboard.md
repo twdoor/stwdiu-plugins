@@ -1,0 +1,3 @@
+```stwdiu-canvas
+{"shapes":[],"links":[]}
+```

@@ -14,7 +14,7 @@ local function copy(t)
 end
 
 local function load_plugin(name)
-    local data = {}
+    local data, encoded = {}, {}
     stwdiu = {
         state = {
             get = function(key) return copy(data[key]) end,
@@ -23,7 +23,7 @@ local function load_plugin(name)
         vault = {
             name = function() return "Story" end,
             list = function() return copy(docs) end,
-            stats = function() return { total_words = 125 } end,
+            stats = function() return { plain_words = 125 } end,
             read = function(path)
                 for _, doc in ipairs(docs) do if doc.path == path then return doc end end
             end,
@@ -36,8 +36,18 @@ local function load_plugin(name)
             datetime = function() return "2026-01-03 12:00" end,
         },
         app = { notify = function() end },
-        -- Native callbacks below supply already decoded widget events.
-        json = { decode = function(value) return value end },
+        editor = { set_text = function(text) stwdiu.document.text = text end },
+        -- Native callbacks supply decoded events. Round-trip canvas snapshots by value.
+        json = {
+            encode = function(value)
+                encoded[#encoded + 1] = copy(value)
+                return tostring(#encoded)
+            end,
+            decode = function(value)
+                if type(value) == "table" then return copy(value) end
+                return copy(assert(encoded[tonumber(value)]))
+            end,
+        },
         ui = setmetatable({}, { __index = function(_, kind)
             return function(...) return { kind = kind, ... } end
         end }),
@@ -61,140 +71,127 @@ local function click(render, label)
 end
 
 local kb = load_plugin("kanban")
-click(render_board, "New card")
-on_action("title", "   ")
-click(render_board, "Add card")
-assert(not kb.store)
-on_action("title", "Opening")
-on_action("tag", "Urgent")
-click(render_board, "Add another")
-assert(node(render_board(), "input")[2] == "")
-on_action("title", "Ending")
-click(render_board, "Add card")
-local function columns() return kb.store.boards[1].columns end
-local first = columns()[1].cards[1]
-assert(first.badge == "Urgent" and #columns()[1].cards == 2)
-click(render_board, "Edit")
-on_action("title", "Unsaved change")
-click(render_board, "Cancel")
-assert(columns()[1].cards[1].title == "Opening")
-on_action("layout", "drag")
-local board = node(render_board(), "kanban")
-on_action(board[2].on_move, { card = first.id, column = columns()[2].id, index = 0 })
-assert(columns()[2].cards[1].id == first.id)
-on_action(board[2].on_open, first.id)
-on_action("note", "Start in the forest")
-on_action("tag", "Done")
-click(render_board, "Save changes")
-assert(columns()[2].cards[1].tone == "success")
-on_action("layout", "list")
-on_action("search", "forest")
-assert(node(render_board(), "text", "Opening") and not node(render_board(), "text", "Ending"))
-click(render_board, "Import")
-on_action("column", columns()[2].id)
-click(render_board, "Import all (2)")
-assert(#columns()[2].cards == 3)
-click(render_board, "Import")
-assert(not node(render_board(), "button", "Add"))
-click(render_board, "Back to cards")
-click(render_board, "Boards & columns")
-on_action("column", columns()[2].id)
-click(render_board, "Delete column")
-click(render_board, "Cancel")
-assert(#columns() == 4)
-click(render_board, "Delete column")
-click(render_board, "Delete")
-assert(#columns() == 3 and #columns()[1].cards == 4)
-assert(columns()[1].cards[3].path == docs[1].path)
-click(render_board, "Back to cards")
-on_action("layout", "board")
-for i = 5, 23 do
-    local cards = columns()[1].cards
-    cards[i] = { id = "test-" .. i, title = "Scene " .. i }
+local starter = assert(io.open("plugins/kanban/board.md"))
+stwdiu.document = {
+    template_id = "official.kanban.board", path = "Boards/Story.md",
+    text = "# Story\n\n" .. starter:read("*a") .. "\nA short note.\n\n```md\n## Example\n- [ ] Example\n```\n",
+}
+starter:close()
+local function lists()
+    local board = render_board()
+    assert(board.kind == "kanban" and board[2].id == stwdiu.document.path)
+    return board[1]
 end
-click(render_board, "View all 23")
-click(render_board, "Next")
-assert(node(render_board(), "text", "Scene 23"))
-click(render_board, "Edit")
-click(render_board, "Delete card")
-click(render_board, "Cancel")
-assert(#columns()[1].cards == 23)
-print("Kanban passed")
 
-local canvas = load_plugin("canvas")
-click(render_whiteboard, "New note")
-on_action("wb_text", "A note")
-click(render_whiteboard, "Add note")
-local wb = node(render_whiteboard(), "whiteboard")
-local initial = wb[1]
-initial.shapes[1].w = 900
-initial.links[1] = { key = "test-link" }
-on_action(wb[2].on_change, initial)
-click(render_whiteboard, "Import")
-click(render_whiteboard, "Add all (3)")
-local imported = node(render_whiteboard(), "whiteboard")[1]
-assert(#imported.shapes == 4 and imported.links[1].key == "test-link")
-assert(imported.shapes[2].y >= initial.shapes[1].y + initial.shapes[1].h)
-assert(imported.shapes[2].key ~= imported.shapes[3].key)
-click(render_whiteboard, "Import")
-assert(not node(render_whiteboard(), "button", "Add"))
-click(render_whiteboard, "Done")
-click(render_whiteboard, "Canvases")
-click(render_whiteboard, "New canvas")
-on_action("wb_text", "Next")
-click(render_whiteboard, "Create")
-assert(#canvas.canvases.canvases == 2)
-click(render_whiteboard, "Canvases")
-click(render_whiteboard, "Delete")
-click(render_whiteboard, "Delete")
-assert(#node(render_whiteboard(), "whiteboard")[1].shapes == 4)
+local function change(event)
+    on_action(render_board()[2].on_change, event)
+end
 
+assert(#lists() == 3 and lists()[1].title == "To do")
+change({kind = "add_card", column = "1", title = " "})
+assert(#lists()[1].cards == 0)
+change({kind = "add_card", column = "1", title = "Opening #Draft"})
+change({kind = "add_card", column = "1", title = "Finale"})
+local first = lists()[1].cards[1]
+assert(first.title == "Opening" and first.badge == "Draft" and first.edit_text == "Opening #Draft")
+change({kind = "edit_card", card = first.id, title = "Read [[Arrival]] and [[Act-1.md|Return]]", detail = "At dawn"})
+assert(lists()[1].cards[1].path == "Act 1.md" and lists()[1].cards[1].title == "Read Arrival and Return")
+change({kind = "toggle_card", card = first.id})
+change({kind = "move_card", card = first.id, column = "1", index = 1})
+assert(lists()[1].cards[2].checked and lists()[1].cards[2].detail == "At dawn")
+change({kind = "move_card", card = lists()[1].cards[2].id, column = "3", index = 0})
+assert(lists()[3].cards[1].title == "Read Arrival and Return" and #lists()[1].cards == 1)
+change({kind = "move_card", card = lists()[3].cards[1].id, column = "1", index = 0})
+assert(lists()[1].cards[1].detail == "At dawn" and #lists()[3].cards == 0)
+local before_col = stwdiu.document.text
+change({kind = "add_column", title = "More"})
+change({kind = "edit_column", column = "4", title = "Later"})
+assert(lists()[4].title == "Later")
+change({kind = "delete_column", column = "1"})
+assert(#lists() == 4)
+change({kind = "delete_column", column = "4"})
+assert(stwdiu.document.text == before_col)
+change({kind = "delete_card", card = lists()[1].cards[1].id})
+assert(#lists() == 3 and lists()[1].cards[1].title == "Finale")
+assert(stwdiu.document.text:find("A short note.\n\n```md\n## Example\n- [ ] Example\n```", 1, true))
+assert(not stwdiu.document.text:find("At dawn") and not next(kb))
+local source = stwdiu.document.text
+stwdiu.document.template_id = nil
+on_action("change", {kind = "add_column", title = "Unrelated"})
+assert(stwdiu.document.text == source)
+
+load_plugin("canvas")
+local function drawing(kind, data)
+    stwdiu.document = {
+        template_id = "official.canvas." .. kind, title = "Ideas", path = kind .. ".md",
+        text = "# Ideas\n\n```stwdiu-canvas\n" .. stwdiu.json.encode(data) .. "\n```\nKeep this.\n",
+    }
+end
+
+drawing("whiteboard", { shapes = {}, links = {} })
+local function shapes() return node(render_whiteboard(), "whiteboard")[1].shapes end
+on_action("draw", {shapes = {{key = "p", x = 20, y = 80, w = 200, h = 132}}, links = {}})
+click(render_whiteboard, "Import")
+assert(node(render_whiteboard(), "input") and #shapes() == 1)
+on_action("filter", "return")
+click(render_whiteboard, "Return")
+assert(#shapes() == 2 and shapes()[2].key == "vault/Act-1.md")
+click(render_whiteboard, "Import")
+click(render_whiteboard, "Add 2")
+assert(#shapes() == 4 and shapes()[1].key == "p")
+assert(stwdiu.document.text:find("Keep this.", 1, true))
+
+drawing("mindmap", {key = "root", children = {}})
+local function root() return node(render_mindmap(), "mindmap")[1] end
+assert(root().text == "Ideas" and not node(render_mindmap(), "button", "Delete"))
 click(render_mindmap, "Add branch")
-on_action("mm_text", "Plot")
-click(render_mindmap, "Add branch")
-local branch = node(render_mindmap(), "mindmap")[1].children[1].key
-on_action("mm_add", branch)
-on_action("mm_rename", { key = node(render_mindmap(), "mindmap")[2].selected, text = "Act two" })
-click(render_mindmap, "Import")
-click(render_mindmap, "Add all (3)")
-local function topics() return node(render_mindmap(), "mindmap")[1].children end
-assert(#topics() == 3 and topics()[1].children[1].text == "Act two")
-click(render_mindmap, "Import")
-assert(not node(render_mindmap(), "button", "Add"))
-click(render_mindmap, "Done")
-on_action("mm_remove", branch)
-click(render_mindmap, "Cancel")
-assert(#topics() == 3)
-on_action("mm_remove", branch)
+local key = root().children[1].key
+assert(node(render_mindmap(), "button", "Delete"))
+on_action("rename", {key = key, text = "Act one"})
+assert(root().children[1].text == "Act one")
+local saved = stwdiu.document.text
+on_action("select", key)
+on_action("viewport", {x = 0, y = 0, zoom = 1})
+assert(stwdiu.document.text == saved)
 click(render_mindmap, "Delete")
-assert(#topics() == 2 and node(render_mindmap(), "mindmap")[2].selected == "root")
-print("Canvas and mind map passed")
+assert(root().children[1].text == "Act one")
+click(render_mindmap, "Cancel")
+click(render_mindmap, "Import")
+click(render_mindmap, "Add 3")
+assert(#root().children == 3)
+on_action("remove", key)
+click(render_mindmap, "Delete")
+assert(#root().children == 2 and not node(render_mindmap(), "button", "Delete"))
 
-local sprints = load_plugin("writing-sprints")
-on_action("select_preset", "50")
-assert(node(render_panel(), "pomodoro")[1].focus == 50)
-click(render_panel, "Track words")
-stwdiu.document = { kind = "text", path = docs[1].path, words = 150 }
-now = now + 120
-assert(node(render_page(), "stat", "Net words")[2] == "+50")
+local state = load_plugin("writing-sprints")
+stwdiu.document = copy(docs[1])
+click(render_panel, "Start sprint")
+now = now + 60
+stwdiu.document.words = 120
+assert(node(render_panel(), "countdown")[1].seconds == 1440)
+click(render_panel, "Pause")
+now = now + 90
+stwdiu.document.words = 130
+assert(node(render_panel(), "countdown")[1].seconds == 1440)
+click(render_panel, "Resume")
+now = now + 60
+stwdiu.document.words = 135
+click(render_panel, "Finish")
+assert(not state.session and state.sprints[1].words == 25 and state.sprints[1].minutes == 2)
+assert(node(render_panel(), "countdown")[1].label == "Break")
+click(render_panel, "History (1)")
+assert(node(render_panel(), "text", "+25 words"))
+click(render_panel, "Start sprint")
+stwdiu.document.words = 129
+now = now + 1550
+assert(node(render_panel(), "countdown")[1].label == "Overtime")
+click(render_panel, "Finish")
+assert(state.sprints[2].words == -6)
+click(render_panel, "Start sprint")
 click(render_panel, "Discard")
 click(render_panel, "Cancel")
-click(render_panel, "Finish & log")
-assert(sprints.sprints[1].words == 50 and sprints.sprints[1].wpm == 25)
-assert(not sprints.active_sprint)
-on_action("phase_changed", "short-break")
-assert(#sprints.sprints == 1)
-click(render_panel, "Track words")
-stwdiu.document.words = 140
-click(render_panel, "Finish & log")
-assert(sprints.sprints[2].words == -10)
-for i = 3, 10 do sprints.sprints[i] = copy(sprints.sprints[1]) end
-click(render_page, "Older")
-assert(#node(render_page(), "table")[2] == 2)
-click(render_page, "Clear history")
-click(render_page, "Cancel")
-assert(#sprints.sprints == 10)
-click(render_page, "Clear history")
-click(render_page, "Clear history")
-assert(not node(render_page(), "table"))
-print("Writing sprints passed")
+assert(state.session)
+click(render_panel, "Discard")
+click(render_panel, "Discard")
+assert(not state.session and #state.sprints == 2)
+print("Interactive plugin tests passed")

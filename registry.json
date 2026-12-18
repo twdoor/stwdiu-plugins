@@ -5,31 +5,42 @@
     {
       "id": "official.canvas",
       "folder": "canvas",
-      "name": "Infinite Canvas",
-      "description": "Sketch on a whiteboard or build a mind map. Add vault documents as notes or branches alongside your own ideas.",
+      "name": "Canvas",
+      "description": "Sketch on a whiteboard or arrange ideas in a mind map. Save each one as a vault document.",
       "author": "Stwdiu",
-      "plugin_version": "1.1.0",
+      "plugin_version": "1.2.0",
       "manifest_version": 2,
-      "min_app_version": "0.8.0",
+      "min_app_version": "0.9.0-pre.2",
       "icon": "layers",
       "permissions": [
-        "vault.read"
+        "vault.read",
+        "editor.write"
       ],
       "capabilities": [
-        "2 commands",
+        "2 templates",
         "2 views",
         "Lua"
       ],
       "files": [
         {
           "path": "main.lua",
-          "sha256": "a2d8dfcde0bfe3fa4021ac679560e3dc6470bff084140f0ce3c2d093273f66d5",
-          "size": 17848
+          "sha256": "482e37c95950d209841d4c3365efa8c7b331bd56c0daec78ed9487b23f64ea8c",
+          "size": 9599
+        },
+        {
+          "path": "mindmap.md",
+          "sha256": "6586b5ce55670dd455083671108f6f1e8ef25bdd69ae804268d43844a5ebddf8",
+          "size": 50
         },
         {
           "path": "plugin.toml",
-          "sha256": "5f4e31ac6322c35e2b1e0b32e1f9c2ff433761ce2ec017f3fd45b3ad82bb1b7f",
-          "size": 1039
+          "sha256": "d479bc7fb838d290baf361ca954f2d8df46a2b9a518027ed03aee49388d78bda",
+          "size": 908
+        },
+        {
+          "path": "whiteboard.md",
+          "sha256": "eb047d280b14d2890f63bc249ec7b5c887b7e074f9d38f6d5eecd74a611f7e4c",
+          "size": 46
         }
       ]
     },
@@ -118,31 +129,37 @@
     {
       "id": "official.kanban",
       "folder": "kanban",
-      "name": "Kanban Board",
-      "description": "Organize drafts in columns, search cards, or drag them between stages. Link texts and manuscripts from your vault.",
+      "name": "Kanban",
+      "description": "Plan work on a board. Each list is a Markdown heading and each card is a task.",
       "author": "Stwdiu",
-      "plugin_version": "1.1.0",
+      "plugin_version": "1.2.0",
       "manifest_version": 2,
-      "min_app_version": "0.8.0",
+      "min_app_version": "0.9.0-pre.2",
       "icon": "columns",
       "permissions": [
-        "vault.read"
+        "vault.read",
+        "editor.write"
       ],
       "capabilities": [
-        "1 command",
+        "1 template",
         "1 view",
         "Lua"
       ],
       "files": [
         {
+          "path": "board.md",
+          "sha256": "e46098b4d3ec48856ca7a8b7c5351e0597e4086ed506fae2199d87fc88970e8b",
+          "size": 28
+        },
+        {
           "path": "main.lua",
-          "sha256": "a0f973924d13b56edd836c8edc4445c01ce3724e681e7bd2c5f66f8fe681efaa",
-          "size": 21435
+          "sha256": "467a89e740b6162ed81ca21943ce687e55bdd4a323691e13794164fb0140da68",
+          "size": 5489
         },
         {
           "path": "plugin.toml",
-          "sha256": "770ff24a1b56973cc6fbea297830fff0288192890e726ff3c4123b840981cb18",
-          "size": 872
+          "sha256": "ce07cf9d159defe4cef86183249ac8f75a17481158a1478047de7fea8bcdeb36",
+          "size": 569
         }
       ]
     },
@@ -202,30 +219,29 @@
       "id": "official.writing-sprints",
       "folder": "writing-sprints",
       "name": "Writing Sprints",
-      "description": "Focus timer, live word counter, sprint history and word goals for each vault.",
+      "description": "Start a timed writing session and track words beside your draft.",
       "author": "Stwdiu",
-      "plugin_version": "1.1.0",
+      "plugin_version": "1.2.0",
       "manifest_version": 2,
-      "min_app_version": "0.8.0",
+      "min_app_version": "0.9.0-pre.2",
       "icon": "clock",
       "permissions": [
         "vault.read"
       ],
       "capabilities": [
-        "2 commands",
-        "2 views",
+        "1 view",
         "Lua"
       ],
       "files": [
         {
           "path": "main.lua",
-          "sha256": "2f151e2c3ad187ace538d5738ac8f074a8d0b1e0b2f8051295cd36d53058cc03",
-          "size": 9519
+          "sha256": "d2a19f8c140e4f096d1bd8eef87339caa58b50a14a562a30ce221543190441d4",
+          "size": 5610
         },
         {
           "path": "plugin.toml",
-          "sha256": "f2583ca375975b4b2787fb795c6cfba7306751b5a3053c8ab6d488c8ec668bbd",
-          "size": 1703
+          "sha256": "96073d30675007d7aafca15c2590f8015d92fc44176aa1f877cd8632e7a7110d",
+          "size": 1124
         }
       ]
     }
