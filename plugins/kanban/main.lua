@@ -103,14 +103,8 @@ function on_action(action, payload)
         local task = (card.checked and "- [x] " or "- [ ] ") .. title
         local note = clean(event.detail)
         if card.detail then table.remove(lines, card.line + 1) end
-        if list then
-            table.remove(lines, card.line)
-            list = parse(table.concat(lines, board.newline)).columns[tonumber(event.column)]
-            insert_card(lines, list, #list.cards, task, note ~= "" and "  " .. note or nil)
-        else
-            lines[card.line] = task
-            if note ~= "" then table.insert(lines, card.line + 1, "  " .. note) end
-        end
+        lines[card.line] = task
+        if note ~= "" then table.insert(lines, card.line + 1, "  " .. note) end
     elseif kind == "delete_card" and card then
         table.remove(lines, card.line)
         if card.detail then table.remove(lines, card.line) end

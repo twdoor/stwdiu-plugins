@@ -21,36 +21,6 @@ local function button(label, action, icon, payload)
     return ui.button(label, action, { icon = icon, payload = payload, subtle = true })
 end
 
--- The native layout puts half the branches on each side. Account for
--- asymmetric trees so a vault group on the left doesn't start off-screen.
-local function home(root, compact)
-    local function size(node)
-        local levels, leaves = 0, 0
-        for _, child in ipairs(node.children or {}) do
-            local depth, count = size(child)
-            levels, leaves = math.max(levels, depth), leaves + count
-        end
-        return levels + 1, math.max(1, leaves)
-    end
-    local children = root.children or {}
-    local left, right, west, east = 0, 0, 0, 0
-    for i, child in ipairs(children) do
-        local levels, leaves = size(child)
-        if i <= math.ceil(#children / 2) then
-            right, east = math.max(right, levels), east + leaves
-        else
-            left, west = math.max(left, levels), west + leaves
-        end
-    end
-    -- Topic width 160, column spacing 56, row pitch 48. Lua gets no pane bounds.
-    local width = 160 + (left + right) * 216
-    local height = math.max(1, west, east) * 48
-    local span = compact and 480 or 780
-    local zoom = math.max(0.2, math.min(1, span / width, 380 / height))
-    local center = math.max(255, math.min(width * zoom, span) / 2 + 15)
-    return { x = (right - left) * 108 - center / zoom, y = -205 / zoom, zoom = zoom }
-end
-
 local function find_topic(node, key, depth)
     depth = depth or 0
     if node.key == key then return node, depth end
@@ -165,7 +135,7 @@ function render_mindmap()
     return ui.column({
         toolbar(data, view, true),
         ui.mindmap(data, {
-            id = stwdiu.document.path, selected = view.selected, viewport = view.viewport or home(data),
+            id = stwdiu.document.path, selected = view.selected, viewport = view.viewport,
             on_select = "select", on_add = "add", on_remove = "remove",
             on_rename = "rename", on_viewport = "viewport",
         }),
@@ -192,7 +162,7 @@ local function import(data, view, map, path)
             if count == BATCH then break end
         end
     end
-    if map then view.viewport = home(data) end
+    if map then view.viewport = nil end
     view.query = nil
     return count > 0
 end
@@ -220,12 +190,14 @@ function on_action(action, payload)
         elseif action == "viewport" then
             view.viewport = stwdiu.json.decode(payload)
         elseif action == "fit" then
-            view.viewport = home(data, true)
+            -- An unset viewport fits the actual pane, including a resized phone screen.
+            view.viewport = nil
         elseif action == "add" then
             local parent, depth = find_topic(data, payload)
             if not parent then return end
             if depth >= 16 then return stwdiu.app.notify("This branch has reached the 16-level limit.") end
             data.next_id = (data.next_id or 0) + 1
+            view.viewport = nil
             view.selected = "topic-" .. data.next_id
             parent.children[#parent.children + 1] = { key = view.selected, text = "New idea", children = {} }
             save()
