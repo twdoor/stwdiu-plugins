@@ -148,15 +148,16 @@ local function import(data, view, map, path)
     for _, doc in ipairs(available(data, map, view.query)) do
         if not path or doc.path == path then
             local key = "vault/" .. doc.path
+            local link = stwdiu.vault.wikilink(doc.path) or doc.title
             if map then
                 local group = find_topic(data, "group-" .. doc.kind)
                 if not group then
                     group = { key = "group-" .. doc.kind, text = groups[doc.kind] or doc.kind, children = {} }
                     data.children[#data.children + 1] = group
                 end
-                group.children[#group.children + 1] = { key = key, text = doc.title, children = {} }
+                group.children[#group.children + 1] = { key = key, text = link, children = {} }
             else
-                place(key, doc.title, doc.title, hues[doc.kind])
+                place(key, doc.title, link, hues[doc.kind])
             end
             count = count + 1
             if count == BATCH then break end

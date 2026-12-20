@@ -2,21 +2,25 @@
 
 Official plugin registry for [Stwdiu](https://github.com/twdoor/stwdiu).
 
-Users can enable **Settings → Plugins → Official plugins** inside Stwdiu (Linux, Windows, and Android) to browse, install, update, and remove plugins directly from this repository with SHA-256 verification.
+Users can enable **Settings → Plugins → Official catalog** inside Stwdiu (Linux, Windows, and Android) to browse, install, update, and remove plugins directly from this repository with SHA-256 verification.
 
 ## Available Plugins
 
 | Folder | ID | Version | Description |
 | --- | --- | --- | --- |
-| [`plugins/kanban`](plugins/kanban) | `official.kanban` | `1.2.1` | Create Markdown boards, edit cards in place and drag them between lists. |
-| [`plugins/canvas`](plugins/canvas) | `official.canvas` | `1.2.1` | Whiteboard and mind map templates with native editing and vault imports. |
+| [`plugins/kanban`](plugins/kanban) | `official.kanban` | `1.2.2` | Create Markdown boards, edit cards in place and drag them between lists. |
+| [`plugins/canvas`](plugins/canvas) | `official.canvas` | `1.2.2` | Whiteboard and mind map templates with native editing and vault imports. |
 | [`plugins/export-styles`](plugins/export-styles) | `official.export-styles` | `1.0.0` | Six print & eBook layouts for PDF/EPUB export: A5 Pocket Book, B5 Monograph, Pocket Chapbook, Academic Thesis (A4), Two-Column Magazine (A4), and Large Print (A4). |
 | [`plugins/theme-pack`](plugins/theme-pack) | `official.theme-pack` | `1.0.0` | Six curated color palettes (Sepia Study, Nordic Night, Forest Ink, Rosé Pine, Warm Paper, Nordic Paper) selectable from Settings → Appearance → Theme. |
 | [`plugins/writing-sprints`](plugins/writing-sprints) | `official.writing-sprints` | `1.2.0` | One writing panel with a timer, live word count, goal and session history. |
 
 ## Using the interactive plugins
 
-Use Stwdiu 0.9.0-pre.3 or later for the touch gestures and inline editors below. Updating the plugin registry alone won’t update the app’s native controls. Boards, whiteboards and mind maps are now documents. There is no migration from the old plugin stores.
+Use Stwdiu 0.9.0-pre.4 or later for the touch gestures, inline editors and links below. Updating the plugin registry alone won’t update the app’s native controls. Boards, whiteboards and mind maps are now documents. There is no migration from the old plugin stores.
+
+### Document links
+
+Type `[[` in a card, note, list heading, whiteboard label or mind map topic to search your vault. Tap a suggestion, or use the arrow keys and press **Enter** or **Tab**. **Esc** dismisses suggestions. Use `[[Prologue|Opening]]` to show a different name. Finish editing, then tap **Opening** to follow the link. Tap outside the link to edit the item.
 
 ### Kanban
 
@@ -32,7 +36,7 @@ The file uses `##` headings for lists, Markdown tasks for cards and a two-space 
 
 ### Canvas
 
-Choose **New Whiteboard** or **New Mind map**. Each document stores its drawing in a fenced `stwdiu-canvas` JSON block, and **Import** searches vault documents without leaving the drawing.
+Choose **New Whiteboard** or **New Mind map**. Each document stores its drawing in a fenced `stwdiu-canvas` JSON block, and **Import** adds vault documents as linked notes or topics.
 
 - On a **whiteboard**, swipe the tool strip to reveal more tools. Drag on empty space with Select to pan. Tap an object to select it, drag to move it, or tap the selection again to write.
 - With a keyboard, use single-key tools (**V** Select, **H** Pan, **N** Note, **R** Rect, **D** Diamond, **O** Ellipse, **A** Arrow/Connect, **L** Line, **P** Draw, **T** Text, **E** Eraser, **Q** Lock tool). Hold **Space** or middle-drag to pan, **Ctrl+scroll** to zoom, **Ctrl+Z** / **Ctrl+Shift+Z** to undo/redo, and **Ctrl+D** to duplicate. Dragging an arrow between two shapes creates a live connector. Double-click any shape, note, link, or empty space to write.
@@ -60,7 +64,7 @@ Open a draft and choose **Sprints → Start sprint**. On a phone, tap the clock 
 
 ## How Stwdiu Installs From This Repository
 
-When **Official plugins** is toggled on in **Settings → Plugins**, Stwdiu fetches:
+When **Official catalog** is toggled on in **Settings → Plugins**, Stwdiu fetches:
 
 ```text
 https://raw.githubusercontent.com/twdoor/stwdiu-plugins/main/registry.json

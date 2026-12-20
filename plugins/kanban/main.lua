@@ -38,26 +38,13 @@ local function parse(text)
     return board
 end
 
+-- Preserve inline Markdown for the host, including each link and its alias.
 local function decorate(board)
-    local paths
     for _, card in pairs(board.cards) do
-        local title, tag = card.title:match("^(.-)%s+#(%S+)$")
+        local title, tag = card.title:match("^(.-)%s+#([^%s%[%]]+)$")
         if tag then
             card.title, card.badge = title, tag
             card.tone = card.checked and "success" or "accent"
-        end
-        if card.title:find("%[%[.-%]%]") then
-            if not paths then
-                paths = {}
-                for _, doc in ipairs(stwdiu.vault.list()) do
-                    paths[doc.path], paths[doc.title] = doc.path, doc.path
-                end
-            end
-            card.title = card.title:gsub("%[%[([^%]]+)%]%]", function(link)
-                local target, alias = link:match("^([^|]+)|(.+)$")
-                if not card.path then card.path = paths[target or link] end
-                return alias or link
-            end)
         end
     end
 end

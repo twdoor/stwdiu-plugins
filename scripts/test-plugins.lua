@@ -23,6 +23,7 @@ local function load_plugin(name)
         vault = {
             name = function() return "Story" end,
             list = function() return copy(docs) end,
+            wikilink = function(path) return "[[" .. path .. "]]" end,
             stats = function() return { plain_words = 125 } end,
             read = function(path)
                 for _, doc in ipairs(docs) do if doc.path == path then return doc end end
@@ -95,12 +96,12 @@ change({kind = "add_card", column = "1", title = "Finale"})
 local first = lists()[1].cards[1]
 assert(first.title == "Opening" and first.badge == "Draft" and first.edit_text == "Opening #Draft")
 change({kind = "edit_card", card = first.id, title = "Read [[Arrival]] and [[Act-1.md|Return]]", detail = "At dawn"})
-assert(lists()[1].cards[1].path == "Act 1.md" and lists()[1].cards[1].title == "Read Arrival and Return")
+assert(lists()[1].cards[1].title == "Read [[Arrival]] and [[Act-1.md|Return]]")
 change({kind = "toggle_card", card = first.id})
 change({kind = "move_card", card = first.id, column = "1", index = 1})
 assert(lists()[1].cards[2].checked and lists()[1].cards[2].detail == "At dawn")
 change({kind = "move_card", card = lists()[1].cards[2].id, column = "3", index = 0})
-assert(lists()[3].cards[1].title == "Read Arrival and Return" and #lists()[1].cards == 1)
+assert(lists()[3].cards[1].title == "Read [[Arrival]] and [[Act-1.md|Return]]" and #lists()[1].cards == 1)
 change({kind = "move_card", card = lists()[3].cards[1].id, column = "1", index = 0})
 assert(lists()[1].cards[1].detail == "At dawn" and #lists()[3].cards == 0)
 local before_col = stwdiu.document.text
@@ -136,6 +137,7 @@ assert(node(render_whiteboard(), "input") and #shapes() == 1)
 on_action("filter", "return")
 click(render_whiteboard, "Return")
 assert(#shapes() == 2 and shapes()[2].key == "vault/Act-1.md")
+assert(shapes()[2].text == "[[Act-1.md]]")
 click(render_whiteboard, "Import")
 click(render_whiteboard, "Add 2")
 assert(#shapes() == 4 and shapes()[1].key == "p")
@@ -162,6 +164,7 @@ click(render_mindmap, "Cancel")
 click(render_mindmap, "Import")
 click(render_mindmap, "Add 3")
 assert(#root().children == 3)
+assert(root().children[2].children[1].text == "[[Act 1.md]]")
 on_action("remove", key)
 click(render_mindmap, "Delete")
 assert(#root().children == 2 and not node(render_mindmap(), "button", "Delete"))

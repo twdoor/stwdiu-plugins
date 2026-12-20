@@ -8,9 +8,9 @@
       "name": "Canvas",
       "description": "Sketch on a whiteboard or arrange ideas in a mind map. Save each one as a vault document.",
       "author": "Stwdiu",
-      "plugin_version": "1.2.1",
+      "plugin_version": "1.2.2",
       "manifest_version": 2,
-      "min_app_version": "0.9.0-pre.3",
+      "min_app_version": "0.9.0-pre.4",
       "icon": "layers",
       "permissions": [
         "vault.read",
@@ -24,8 +24,8 @@
       "files": [
         {
           "path": "main.lua",
-          "sha256": "a870663acdc96b48fa25951d2dd1c016ab66886e989eeefea5ecb867e4ebce1f",
-          "size": 8376
+          "sha256": "2f36b7a3d6d188b555e689f6454ad29005c339e98dcdcc3ce599e23fa81eb91c",
+          "size": 8436
         },
         {
           "path": "mindmap.md",
@@ -34,7 +34,7 @@
         },
         {
           "path": "plugin.toml",
-          "sha256": "758accfbfa57bcc58df18eb62eb1d8feee1d2b9f60788b1ff35b5f442c0ab75b",
+          "sha256": "dbb00e400cd2e3c551df3282fe8935fc000e2b606b625e7d8e243a3a5549077a",
           "size": 908
         },
         {
@@ -132,9 +132,9 @@
       "name": "Kanban",
       "description": "Plan work on a board. Each list is a Markdown heading and each card is a task.",
       "author": "Stwdiu",
-      "plugin_version": "1.2.1",
+      "plugin_version": "1.2.2",
       "manifest_version": 2,
-      "min_app_version": "0.9.0-pre.3",
+      "min_app_version": "0.9.0-pre.4",
       "icon": "columns",
       "permissions": [
         "vault.read",
@@ -153,12 +153,12 @@
         },
         {
           "path": "main.lua",
-          "sha256": "79810d71b3dfcdeb43e54bfcea81571769fc7a46ce57339148ba7161d022f197",
-          "size": 5207
+          "sha256": "2606671405e9a18140d08345c718c18454dcf1a79aefe1d7500b38196b44a6dc",
+          "size": 4715
         },
         {
           "path": "plugin.toml",
-          "sha256": "7c89ba644b7f376f684b76ea03bd1d9c2d698b3423acfaaa865600194c300071",
+          "sha256": "f4a9d115ce2f95be3debc543ca9fd0ff935d4aafb08a5afb66d0bcc6a341cf9f",
           "size": 569
         }
       ]
